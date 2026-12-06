@@ -1,3 +1,12 @@
+## [2.9.54] — 2026-12-06
+
+### Corregido
+
+- **El page-list del header ya no carga todas las páginas en cada render (#35).** El filtro
+  `wp_list_pages_excludes` hace una consulta acotada (`post_name LIKE %-2`), sin objetos completos, y la
+  cachea por petición. Prueba: una sola consulta, los ids previos se conservan.
+
+
 ## [2.9.53] — 2026-11-11
 
 ### Corregido

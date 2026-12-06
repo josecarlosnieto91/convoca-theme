@@ -968,19 +968,24 @@ add_action( 'wp_head', 'convoca_theme_lang_switcher_styles', 99 );
 add_filter(
 	'wp_list_pages_excludes',
 	function ( $excludes ) {
-		$pages = get_posts(
-			array(
-				'post_type'   => 'page',
-				'post_status' => 'publish',
-				'numberposts' => -1,
-			)
-		);
-		foreach ( $pages as $p ) {
-			if ( preg_match( '/-2$/', $p->post_name ) ) {
-				$excludes[] = $p->ID;
-			}
+		// Una consulta acotada, una vez por petición y sin cargar los objetos completos: antes se
+		// pedían TODAS las páginas con su `post_content` en cada render del page-list (theme#35).
+		static $ids_traduccion = null;
+
+		if ( null === $ids_traduccion ) {
+			global $wpdb;
+			$ids_traduccion = array_map(
+				'intval',
+				(array) $wpdb->get_col(
+					$wpdb->prepare(
+						"SELECT ID FROM {$wpdb->posts} WHERE post_type = 'page' AND post_status = 'publish' AND post_name LIKE %s",
+						'%-2'
+					)
+				)
+			);
 		}
-		return $excludes;
+
+		return array_values( array_unique( array_merge( (array) $excludes, $ids_traduccion ) ) );
 	}
 );
 
