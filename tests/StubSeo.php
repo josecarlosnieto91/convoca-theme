@@ -18,14 +18,14 @@ if ( ! function_exists( 'get_queried_object' ) ) {
 if ( ! function_exists( 'has_excerpt' ) ) {
 	/** ¿La entrada tiene extracto? */
 	function has_excerpt( $post = null ) {
-		return is_object( $post ) && '' !== trim( (string) $post->post_excerpt );
+		return is_object( $post ) && '' !== trim( (string) ( $post->post_excerpt ?? '' ) );
 	}
 }
 
 if ( ! function_exists( 'get_the_excerpt' ) ) {
 	/** Devuelve el extracto de la entrada. */
 	function get_the_excerpt( $post = null ) {
-		return is_object( $post ) ? (string) $post->post_excerpt : '';
+		return is_object( $post ) ? (string) ( $post->post_excerpt ?? '' ) : '';
 	}
 }
 

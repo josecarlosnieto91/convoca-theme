@@ -34,6 +34,12 @@ final class PageListExcluyeTest extends TestCase {
 
 		// phpcs:ignore WordPress.WP.GlobalVariablesOverride.Prohibited -- doble de $wpdb para la prueba.
 		$GLOBALS['wpdb'] = new class() {
+			/** Nombre de la tabla de posts, como en `$wpdb` de verdad. */
+			public $posts = 'wp_posts';
+
+			/** Prefijo del sitio. */
+			public $prefix = 'wp_';
+
 			/**
 			 * Devuelve el SQL con el valor, sin base de datos.
 			 *
