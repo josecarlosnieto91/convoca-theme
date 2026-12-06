@@ -113,98 +113,53 @@ class ArranqueDelTemaTest extends TestCase {
 	// ── el gancho de restablecer plantillas ───────────────────────────────────────────
 
 	public function test_el_restablecimiento_de_plantillas_esta_enganchado(): void {
-		$this->assertNotNull( $this->enGancho( 'admin_init' ), 'sin gancho, el botón de la ayuda no hace nada' );
-	}
-
-	public function test_sin_el_parametro_no_se_borra_nada(): void {
-		$_GET = [];
-
-		( $this->enGancho( 'admin_init' ) )();
-
-		$this->assertSame( [], $GLOBALS['convoca_test_borrados'] );
+		$this->assertNotNull(
+			$this->enGancho( 'admin_post_convoca_reset_templates' ),
+			'sin el gancho de admin-post, el botón de la ayuda no hace nada'
+		);
 	}
 
 	public function test_sin_permiso_no_se_borra_nada(): void {
-		$_GET = [
-			'convoca_reset_templates' => '1',
-			'_wpnonce' => 'x',
-		];
-		// Con identificadores en juego: si la guarda se cayera, se borrarían de verdad.
-		$GLOBALS['convoca_test_ids'] = [ 11, 12 ];
-		$this->marcarPermiso( false );
+		$GLOBALS['convoca_test_caps'] = array( 'edit_theme_options' => false );
+		$GLOBALS['convoca_test_ids']  = array( 11, 12 );
 
-		( $this->enGancho( 'admin_init' ) )();
-
-		$this->assertSame( [], $GLOBALS['convoca_test_borrados'], 'borrar plantillas es de administración' );
+		$this->assertSame( 'forbidden', convoca_reset_templates_ejecuta() );
+		$this->assertSame( array(), $GLOBALS['convoca_test_borrados'], 'borrar plantillas es de quien edita el tema' );
 	}
 
 	public function test_un_nonce_invalido_no_borra_nada(): void {
-		$_GET                          = [
-			'convoca_reset_templates' => '1',
-			'_wpnonce' => 'x',
-		];
 		$GLOBALS['convoca_test_nonce'] = false;
-		$GLOBALS['convoca_test_ids']   = [ 11, 12 ];
+		$GLOBALS['convoca_test_ids']   = array( 11, 12 );
 
-		( $this->enGancho( 'admin_init' ) )();
+		try {
+			convoca_reset_templates_ejecuta();
+			$this->fail( 'el nonce tiene que cortar' );
+		} catch ( \RuntimeException $e ) {
+			$this->assertSame( 'nonce invalido', $e->getMessage() );
+		}
 
-		$this->assertSame( [], $GLOBALS['convoca_test_borrados'] );
-	}
-
-	public function test_una_peticion_ajax_no_borra_nada(): void {
-		$_GET                         = [
-			'convoca_reset_templates' => '1',
-			'_wpnonce' => 'x',
-		];
-		$GLOBALS['convoca_test_ajax'] = true;
-		$GLOBALS['convoca_test_ids']  = [ 11, 12 ];
-
-		( $this->enGancho( 'admin_init' ) )();
-
-		$this->assertSame( [], $GLOBALS['convoca_test_borrados'], 'el borrado se pide desde una pantalla, no por ajax' );
+		$this->assertSame( array(), $GLOBALS['convoca_test_borrados'] );
 	}
 
 	public function test_no_se_puede_restablecer_dos_veces_en_la_misma_hora(): void {
-		$_GET = [
-			'convoca_reset_templates' => '1',
-			'_wpnonce' => 'x',
-		];
-		$GLOBALS['convoca_test_opciones']['convoca_templates_reset_time'] = time();
+		$GLOBALS['convoca_test_opciones']['convoca_templates_reset_lock'] = time();
+		$GLOBALS['convoca_test_ids']                                      = array( 11, 12 );
 
-		$salida = $this->salida( $this->enGancho( 'admin_init' ) );
-
-		$this->assertSame( [], $GLOBALS['convoca_test_borrados'], 'la hora de espera es la que impide borrar en bucle' );
-		$aviso = $this->ultimoAviso();
-		$this->assertNotNull( $aviso );
-		ob_start();
-		$aviso();
-		$html = (string) ob_get_clean();
-		$this->assertStringContainsString( 'once per hour', $html );
-		$this->assertSame( '', $salida );
+		$this->assertSame( 'busy', convoca_reset_templates_ejecuta() );
+		$this->assertSame( array(), $GLOBALS['convoca_test_borrados'], 'la hora de espera impide borrar en bucle' );
 	}
 
 	public function test_restablecer_borra_las_plantillas_del_tema_y_avisa(): void {
-		$_GET                        = [
-			'convoca_reset_templates' => '1',
-			'_wpnonce' => 'x',
-		];
-		$GLOBALS['convoca_test_ids'] = [ 11, 12 ];
+		$GLOBALS['convoca_test_ids'] = array( 11, 12 );
 
-		( $this->enGancho( 'admin_init' ) )();
+		$this->assertSame( '4', convoca_reset_templates_ejecuta() );
 
 		// Dos tipos (plantillas y partes de plantilla) por dos identificadores: cuatro borrados.
 		$this->assertCount( 4, $GLOBALS['convoca_test_borrados'], 'se borran de verdad, no se papeliquean' );
-		$this->assertSame( [ 11, true ], $GLOBALS['convoca_test_borrados'][0], 'y con borrado forzado: una papelera no restablece nada' );
+		$this->assertSame( array( 11, true ), $GLOBALS['convoca_test_borrados'][0], 'y con borrado forzado' );
 		$this->assertArrayHasKey( 'wp_template', $GLOBALS['convoca_test_posts'] );
 		$this->assertArrayHasKey( 'wp_template_part', $GLOBALS['convoca_test_posts'] );
-		$this->assertArrayHasKey( 'convoca_templates_reset_time', $GLOBALS['convoca_test_opciones'] );
-
-		$aviso = $this->ultimoAviso();
-		$this->assertNotNull( $aviso, 'hay que decir cuántas plantillas se han restablecido' );
-		ob_start();
-		$aviso();
-		$html = (string) ob_get_clean();
-		$this->assertStringContainsString( 'Reset 4 templates', $html );
+		$this->assertArrayHasKey( 'convoca_templates_reset_lock', $GLOBALS['convoca_test_opciones'], 'el sello queda escrito' );
 	}
 
 	// ── soportes del tema ────────────────────────────────────────────────────────────

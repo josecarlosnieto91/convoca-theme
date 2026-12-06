@@ -75,7 +75,7 @@
 				<h3 class="wp-block-heading has-text-align-center"><?php esc_html_e( 'Community action', 'convoca' ); ?></h3>
 				<!-- /wp:heading -->
 				<!-- wp:paragraph {"align":"center"} -->
-				<p class="has-text-align-center">Neighbourhood volunteering, community activities and collaboration networks with other associations.</p>
+				<p class="has-text-align-center"><?php esc_html_e( 'Neighbourhood volunteering, community activities and collaboration networks with other associations.', 'convoca' ); ?></p>
 				<!-- /wp:paragraph -->
 			</div>
 			<!-- /wp:group -->

@@ -100,6 +100,64 @@ final class FiltrosRenderTest extends TestCase {
 	}
 
 	/**
+	 * Una etiqueta con `$2` o `\1` no se interpreta como retroreferencia (theme#36).
+	 */
+	public function test_leer_mas_con_retroreferencia_no_corrompe(): void {
+		$bloque = '<a class="wp-block-read-more" href="/x">Lo que sea</a>';
+
+		$salida = ( $this->filtro_leer_mas() )( $bloque, array( 'attrs' => array( 'content' => 'Precio $2 y \\1' ) ) );
+
+		$this->assertStringContainsString( 'Precio $2 y \\1', $salida );
+		$this->assertSame( 1, substr_count( $salida, '</a>' ), 'un solo cierre de enlace' );
+	}
+
+	/**
+	 * Un `content` que no es cadena no revienta: cae a la etiqueta por defecto.
+	 */
+	public function test_leer_mas_con_contenido_no_es_cadena(): void {
+		$bloque = '<a class="wp-block-read-more" href="/x">Lo que sea</a>';
+
+		$salida = ( $this->filtro_leer_mas() )( $bloque, array( 'attrs' => array( 'content' => array( 'x' ) ) ) );
+
+		$this->assertStringContainsString( 'More information', $salida );
+	}
+
+	/**
+	 * El handle de las redes se sanea: no puede romper el JSON del bloque ni el href (theme#37).
+	 */
+	public function test_el_handle_social_se_sanea(): void {
+		add_filter(
+			'convoca_social_links',
+			static function () {
+				return array( 'handle' => 'ana" onmouseover="x' );
+			}
+		);
+
+		$html = convoca_theme_render_block(
+			'<a href="https://www.instagram.com/{social_handle}">Instagram</a>',
+			array( 'blockName' => 'core/paragraph' )
+		);
+
+		preg_match( '/href="([^"]*)"/', $html, $m );
+
+		$this->assertSame( 'https://www.instagram.com/ana-onmouseover-x', $m[1] ?? '', 'el href no se rompe' );
+		$this->assertStringNotContainsString( 'onmouseover=', $html, 'ni atributos inyectados' );
+	}
+
+	/**
+	 * Los tokens de enlace no se quedan a la vista: o se sustituyen, o se retira el enlace (theme#47).
+	 */
+	public function test_los_tokens_de_enlace_no_quedan_a_la_vista(): void {
+		$html = convoca_theme_render_block(
+			'<div class="wp-block-button"><a class="wp-block-button__link" href="{membership_url}">Hazte socio</a></div>',
+			array( 'blockName' => 'core/button' )
+		);
+
+		$this->assertStringNotContainsString( '{membership_url}', $html );
+		$this->assertStringNotContainsString( 'href=""', $html );
+	}
+
+	/**
 	 * Un bloque que no está en la lista pasa intacto, aunque lleve corchetes.
 	 */
 	public function test_bloque_ajeno_no_se_toca(): void {

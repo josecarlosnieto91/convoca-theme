@@ -27,81 +27,73 @@
 defined( 'ABSPATH' ) || exit;
 
 /**
- * One-time utility: Reset database-cached templates/template parts.
+ * Borra las plantillas y partes guardadas en la base de datos para que el tema vuelva a leer sus
+ * ficheros.
  *
- * WordPress stores customized templates in the database (wp_posts), which override
- * theme files. Visit: ?convoca_reset_templates=1 while logged in as admin to clear them.
- * Remove this block after running it once.
+ * Va por `admin_post` (POST con nonce), con la misma capacidad que el enlace que lo ofrece y un
+ * cerrojo atómico: antes era un GET destructivo con nonce reutilizable, sin comprobar la página y
+ * con una capacidad distinta de la del botón (theme#38). El sello se escribe con `add_option`, que
+ * falla si ya existe: de dos peticiones simultáneas solo una borra (theme#39).
  */
-/**
- * Safe utility: Reset database-cached templates/template parts.
- *
- * WordPress stores customized templates in the database which override theme files.
- * Only activates via explicit admin page with nonce and rate limit.
- */
-add_action(
-	'admin_init',
-	function () {
-		if (
-		! empty( $_GET['convoca_reset_templates'] )
-		&& current_user_can( 'manage_options' )
-		&& wp_verify_nonce( sanitize_text_field( wp_unslash( $_GET['_wpnonce'] ?? '' ) ), 'convoca_reset_templates' )
-		&& is_admin()
-		&& wp_doing_ajax() === false
-		) {
-			// Rate limit: only once per hour.
-			$reset_key  = 'convoca_templates_reset_time';
-			$last_reset = get_option( $reset_key, 0 );
-			if ( time() - $last_reset < HOUR_IN_SECONDS ) {
-				add_action(
-					'admin_notices',
-					function () {
-						echo '<div class="notice notice-warning"><p><strong>Convoca:</strong> Templates can only be reset once per hour. Please wait a few minutes.</p></div>';
-					}
-				);
-				return;
-			}
+function convoca_reset_templates_ejecuta(): string {
+	if ( ! current_user_can( 'edit_theme_options' ) ) {
+		return 'forbidden';
+	}
 
-			$types   = [ 'wp_template', 'wp_template_part' ];
-			$deleted = 0;
-			foreach ( $types as $type ) {
-				$posts = get_posts(
-					[
-						'post_type'      => $type,
-						'posts_per_page' => -1,
-						'post_status'    => 'any',
-						'fields'         => 'ids',
-						'tax_query'      => [
-							[
-								'taxonomy' => 'wp_theme',
-								'field'    => 'slug',
-								'terms'    => get_stylesheet(),
-							],
-						],
-					]
-				);
-				foreach ( $posts as $id ) {
-					if ( wp_delete_post( $id, true ) ) {
-						$deleted++;
-					}
-				}
-			}
+	check_admin_referer( 'convoca_reset_templates' );
 
-			update_option( $reset_key, time() );
-			add_action(
-				'admin_notices',
-				function () use ( $deleted ) {
-					$aviso = sprintf(
-						/* translators: %d: number of templates and template parts reset. */
-						esc_html__( 'Reset %d templates and template parts. They will now be read directly from the theme files.', 'convoca' ),
-						$deleted
-					);
-					echo wp_kses_post( '<div class="notice notice-success"><p><strong>Convoca:</strong> ' . $aviso . '</p></div>' );
-				}
-			);
+	$lock_key = 'convoca_templates_reset_lock';
+
+	if ( ! add_option( $lock_key, time(), '', false ) ) {
+		$creado = (int) get_option( $lock_key, 0 );
+
+		if ( time() - $creado < HOUR_IN_SECONDS ) {
+			return 'busy';
+		}
+
+		update_option( $lock_key, time() );
+	}
+
+	$deleted = 0;
+
+	foreach ( array( 'wp_template', 'wp_template_part' ) as $type ) {
+		$posts = get_posts(
+			array(
+				'post_type'      => $type,
+				'posts_per_page' => -1,
+				'post_status'    => 'any',
+				'fields'         => 'ids',
+				'tax_query'      => array( // phpcs:ignore WordPress.DB.SlowDBQuery.slow_db_query_tax_query -- plantillas del tema actual.
+					array(
+						'taxonomy' => 'wp_theme',
+						'field'    => 'slug',
+						'terms'    => get_stylesheet(),
+					),
+				),
+			)
+		);
+
+		foreach ( $posts as $id ) {
+			if ( wp_delete_post( (int) $id, true ) ) {
+				++$deleted;
+			}
 		}
 	}
-);
+
+	return (string) $deleted;
+}
+
+/**
+ * Ejecuta el restablecimiento y vuelve a la pantalla de ayuda con el resultado.
+ */
+function convoca_reset_templates_handler(): void {
+	$resultado = convoca_reset_templates_ejecuta();
+	$destino   = admin_url( 'themes.php?page=convoca-help' );
+
+	wp_safe_redirect( add_query_arg( 'convoca-reset', $resultado, $destino ) );
+	exit;
+}
+add_action( 'admin_post_convoca_reset_templates', 'convoca_reset_templates_handler' );
 
 /**
  * 1. Theme Setup
@@ -418,6 +410,28 @@ add_action( 'admin_menu', 'convoca_admin_menu' );
  */
 function convoca_help_page_html(): void {
 	$theme = wp_get_theme();
+
+	// Resultado del restablecimiento (vuelve redirigido desde `admin-post.php`). Solo se lee para
+	// pintar un aviso: no ejecuta nada.
+	// phpcs:ignore WordPress.Security.NonceVerification.Recommended -- lectura informativa, sin efectos.
+	$convoca_reset = isset( $_GET['convoca-reset'] ) ? sanitize_text_field( wp_unslash( $_GET['convoca-reset'] ) ) : '';
+
+	if ( 'busy' === $convoca_reset ) {
+		echo '<div class="notice notice-warning"><p><strong>Convoca:</strong> ' . esc_html__( 'Templates can only be reset once per hour. Please wait a few minutes.', 'convoca' ) . '</p></div>';
+	} elseif ( 'forbidden' === $convoca_reset ) {
+		echo '<div class="notice notice-error"><p><strong>Convoca:</strong> ' . esc_html__( 'You are not allowed to reset the templates.', 'convoca' ) . '</p></div>';
+	} elseif ( '' !== $convoca_reset && ctype_digit( $convoca_reset ) ) {
+		printf(
+			'<div class="notice notice-success"><p><strong>Convoca:</strong> %s</p></div>',
+			esc_html(
+				sprintf(
+					/* translators: %d: number of templates and template parts reset. */
+					__( 'Reset %d templates and template parts. They will now be read directly from the theme files.', 'convoca' ),
+					(int) $convoca_reset
+				)
+			)
+		);
+	}
 	?>
 	<div class="wrap convoca-admin-page">
 		<h1><?php echo esc_html__( 'Settings & Help — Convoca Theme', 'convoca' ); ?></h1>
@@ -458,7 +472,11 @@ function convoca_help_page_html(): void {
 
 							<hr>
 							<p><strong><?php echo esc_html__( 'Note:', 'convoca' ); ?></strong> <?php echo esc_html__( 'If the templates do not display correctly, you can try resetting them.', 'convoca' ); ?></p>
-							<a href="<?php echo esc_url( wp_nonce_url( admin_url( 'themes.php?page=convoca-help&convoca_reset_templates=1' ), 'convoca_reset_templates' ) ); ?>" class="button button-link-delete" onclick="return confirm('<?php echo esc_js( __( 'Are you sure? This will delete any customization you made in the Site Editor and revert to the theme files.', 'convoca' ) ); ?>');"><?php echo esc_html__( 'Reset templates to factory defaults', 'convoca' ); ?></a>
+							<form method="post" action="<?php echo esc_url( admin_url( 'admin-post.php' ) ); ?>" onsubmit="return confirm('<?php echo esc_js( __( 'Are you sure? This will delete any customization you made in the Site Editor and revert to the theme files.', 'convoca' ) ); ?>');">
+								<input type="hidden" name="action" value="convoca_reset_templates">
+								<?php wp_nonce_field( 'convoca_reset_templates' ); ?>
+								<button type="submit" class="button button-link-delete"><?php echo esc_html__( 'Reset templates to factory defaults', 'convoca' ); ?></button>
+							</form>
 						</div>
 					</div>
 
@@ -585,10 +603,17 @@ add_filter(
 			return $block_content;
 		}
 		// Replace the whole inner text with the configured content label.
-		$label = ! empty( $block['attrs']['content'] ) ? $block['attrs']['content'] : 'More information';
-		return preg_replace(
+		$label = ! empty( $block['attrs']['content'] ) && is_string( $block['attrs']['content'] )
+			? $block['attrs']['content']
+			: __( 'More information', 'convoca' );
+
+		// `preg_replace_callback`: un `$1` o un `\1` en la etiqueta se interpretaba como
+		// retroreferencia y corrompía el marcado (theme#36).
+		return (string) preg_replace_callback(
 			'#(<a[^>]*wp-block-read-more[^>]*>).*?(</a>)#s',
-			'$1' . esc_html( $label ) . '$2',
+			static function ( $m ) use ( $label ) {
+				return $m[1] . esc_html( $label ) . $m[2];
+			},
 			$block_content,
 			1
 		);
@@ -652,7 +677,9 @@ function convoca_theme_render_block( $block_content, $block ) {
 			'{social_instagram}'    => (string) ( $social_links['instagram'] ?? '' ),
 			'{social_facebook}'     => (string) ( $social_links['facebook'] ?? '' ),
 			'{social_youtube}'      => (string) ( $social_links['youtube'] ?? '' ),
-			'{social_handle}'       => (string) ( $social_links['handle'] ?? '' ),
+			// Un handle va dentro de una URL (https://instagram.com/{social_handle}): se sanea como
+			// slug y así no puede romper ni el JSON del bloque ni el href (theme#37).
+			'{social_handle}'       => sanitize_title( (string) ( $social_links['handle'] ?? '' ) ),
 			'{centro_url}'          => $centro_url,
 			'{lugg_url}'            => $centro_url, // deprecated token, kept for templates existentes. // convoca-hygiene-ignore: alias de filtro publicado; quitarlo rompe la compatibilidad.
 			'{community_url}'       => apply_filters( 'convoca_theme_community_url', home_url( '/' ) ),

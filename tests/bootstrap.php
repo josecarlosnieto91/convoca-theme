@@ -150,6 +150,72 @@ if ( ! function_exists( 'esc_url' ) ) {
 if ( ! function_exists( 'wp_kses_post' ) ) {
 	function wp_kses_post( $t ) {
 		return $t; } }
+if ( ! function_exists( 'add_option' ) ) {
+	/**
+	 * Cerrojo atómico mínimo: falla si la opción ya existe.
+	 *
+	 * @param string $k Clave.
+	 * @param mixed  $v Valor.
+	 * @param string $d Depreciado.
+	 * @param mixed  $a Autoload.
+	 * @return bool
+	 */
+	function add_option( $k, $v = '', $d = '', $a = null ) {
+		unset( $a );
+		if ( array_key_exists( $k, $GLOBALS['convoca_test_opciones'] ) ) {
+			return false;
+		}
+		$GLOBALS['convoca_test_opciones'][ $k ] = $v;
+		return true;
+	} }
+if ( ! function_exists( 'check_admin_referer' ) ) {
+	/**
+	 * Nonce del formulario.
+	 *
+	 * @param string $accion Acción.
+	 * @return int
+	 * @throws \RuntimeException Si el nonce no vale.
+	 */
+	function check_admin_referer( $accion = '' ) {
+		unset( $accion );
+		if ( ! ( $GLOBALS['convoca_test_nonce'] ?? true ) ) {
+			throw new \RuntimeException( 'nonce invalido' );
+		}
+		return 1;
+	} }
+if ( ! function_exists( 'wp_safe_redirect' ) ) {
+	/**
+	 * Guarda la redirección en lugar de salir.
+	 *
+	 * @param string $u URL.
+	 * @return bool
+	 */
+	function wp_safe_redirect( $u ) {
+		$GLOBALS['convoca_test_redirecciones'][] = (string) $u;
+		return true;
+	} }
+if ( ! function_exists( 'sanitize_title' ) ) {
+	/**
+	 * Slug mínimo: minúsculas, sin acentos y solo [a-z0-9-].
+	 *
+	 * @param string $t Texto.
+	 * @return string
+	 */
+	function sanitize_title( $t ) {
+		$t = strtolower( trim( (string) $t ) );
+		$t = strtr(
+			$t,
+			array(
+				'á' => 'a',
+				'é' => 'e',
+				'í' => 'i',
+				'ó' => 'o',
+				'ú' => 'u',
+				'ñ' => 'n',
+			)
+		);
+		return trim( (string) preg_replace( '/[^a-z0-9]+/', '-', $t ), '-' );
+	} }
 if ( ! function_exists( 'do_shortcode' ) ) {
 	function do_shortcode( $t ) {
 		// Sin el interruptor, el shortcode se devuelve tal cual (lo que esperan las pruebas que ya había).

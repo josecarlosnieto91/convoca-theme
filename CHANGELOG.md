@@ -1,3 +1,22 @@
+## [2.9.55] — 2026-12-06
+
+### Corregido
+
+- **La etiqueta del «leer más» ya no rompe el marcado (#36).** Sustitución con `preg_replace_callback`:
+  un `$1` o un `\1` en el texto se interpretaba como retroreferencia. Si el atributo no es cadena, cae
+  a la etiqueta traducida por defecto.
+- **El handle de las redes se sanea como slug (#37).** Va dentro de una URL
+  (`https://instagram.com/{social_handle}`): con comillas rompía el JSON del bloque y el `href`.
+- **El restablecimiento de plantillas va por POST con nonce y la misma capacidad que el botón (#38).**
+  Antes era un GET destructivo con nonce reutilizable, sin comprobar la página y con `manage_options`
+  frente a `edit_theme_options` del enlace. Ahora vive en `admin_post_convoca_reset_templates`.
+- **El cerrojo del restablecimiento es atómico (#39).** `add_option` falla si la marca ya existe: de
+  dos peticiones simultáneas solo una borra. El sello se lee casteado a entero.
+- **La tarjeta de acción comunitaria se traduce (#40).** La única cadena del patrón que se servía en
+  inglés pasa por `esc_html_e( ..., 'convoca' )`.
+- **Los tokens de enlace no se quedan a la vista (#47).** Verificado por prueba: si el enlace no está
+  configurado, el bloque desaparece en vez de dejar `href="{membership_url}"`.
+
 ## [2.9.54] — 2026-12-06
 
 ### Corregido
