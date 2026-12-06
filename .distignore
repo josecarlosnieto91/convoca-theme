@@ -60,3 +60,17 @@ docs/
 .editorconfig
 # Política del proyecto: los .htaccess no viajan.
 .htaccess
+
+# Basura del taller que se colaba en el paquete (el release 2.9.53 los llevaba dentro)
+.specify/
+.hermes/
+.pre-commit-config.yaml
+.commitlintrc.json
+.coverage-floor
+cliff.toml
+phpstan.neon
+bin/
+scripts/
+docs/
+build/
+build-dir/
