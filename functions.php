@@ -1562,7 +1562,14 @@ add_filter(
 			return $block_content;
 		}
 
-		$desde = strpos( $block_content, '>', $pos ) + 1;
+		// Sin `>` tras la clase el marcado está roto: con `false + 1` el bucle arrancaba en 1 y
+		// recorría el bloque entero desde el principio (theme#43).
+		$cierre_apertura = strpos( $block_content, '>', $pos );
+		if ( false === $cierre_apertura ) {
+			return $block_content;
+		}
+
+		$desde = $cierre_apertura + 1;
 		$nivel = 1;
 		$i     = $desde;
 		$largo = strlen( $block_content );
@@ -1797,7 +1804,9 @@ add_filter(
 		return sprintf(
 			'<div class="wp-block-post-date convoca-fecha-evento %1$s"><span class="convoca-dato-evento convoca-dato-evento--cuando"><time datetime="%2$s">%3$s</time></span></div>',
 			esc_attr( $clase ),
-			esc_attr( $inicio ),
+			// `datetime` es ISO 8601: se compone del timestamp ya validado, no del texto del meta,
+			// que puede traer cualquier cosa (theme#44).
+			esc_attr( wp_date( 'Y-m-d\TH:i', $ts ) ),
 			esc_html( date_i18n( 'j \\d\\e F', $ts ) )
 		);
 	},
@@ -2084,5 +2093,7 @@ function convoca_query_title_si_vacio( $html, $block ) {
 	);
 }
 add_filter( 'render_block_core/query-title', 'convoca_query_title_si_vacio', 10, 2 );
+
+require_once __DIR__ . '/inc/proximas-actividades.php';
 
 require_once __DIR__ . '/inc/idioma.php';

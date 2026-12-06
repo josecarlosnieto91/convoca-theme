@@ -1,3 +1,15 @@
+## [2.9.56] — 2026-12-06
+
+### Corregido
+
+- **Las «próximas actividades» ya no enseñan las pasadas (#48).** El patrón ordena por
+  `_convoca_fecha_inicio` pero no podía filtrar por fecha: ahora el tema añade la condición «de hoy
+  en adelante» con `query_loop_block_query_vars`, y si el patrón trae la suya, manda el patrón.
+- **Un menú con el marcado cortado se devuelve intacto (#43).** `strpos(...) + 1` sobre un `false`
+  daba 1 y el bucle recorría el bloque desde el principio.
+- **La fecha del evento se pinta en ISO 8601 (#44).** `datetime` se compone del timestamp validado
+  con `wp_date( 'Y-m-d\TH:i' )`, no del texto del meta.
+
 ## [2.9.55] — 2026-12-06
 
 ### Corregido

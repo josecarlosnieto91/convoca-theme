@@ -67,6 +67,38 @@ final class FiltrosRenderTest extends TestCase {
 	}
 
 	/**
+	 * Un menú con la clase de apertura pero sin `>` detrás no se recorre desde el principio
+	 * (theme#43: `strpos(...) + 1` con `false` daba 1).
+	 */
+	public function test_el_menu_cortado_se_devuelve_intacto(): void {
+		$roto = '<nav class="wp-block-navigation__responsive-container-content';
+
+		$salida = ( $GLOBALS['convoca_test_filtros']['render_block_core/navigation'][0] )( $roto, array() );
+
+		$this->assertSame( $roto, $salida, 'sin cerrar la etiqueta no se toca nada' );
+	}
+
+	/**
+	 * La fecha del evento se pinta en `datetime` como ISO 8601, no con el texto del meta (theme#44).
+	 */
+	public function test_la_fecha_del_evento_va_en_iso(): void {
+		require_once dirname( __DIR__ ) . '/StubCoreEventMeta.php';
+
+		$GLOBALS['convoca_test_event_meta'] = array(
+			7 => array( '_convoca_event_start_date' => '2026-09-14 19:30' ),
+		);
+		$GLOBALS['convoca_test_singular']   = false;
+
+		// Todos los callbacks, como hace WordPress, y el último que toque el bloque manda.
+		$html = '<div class="wp-block-post-date">14 de septiembre</div>';
+		foreach ( $GLOBALS['convoca_test_filtros']['render_block_core/post-date'] as $cb ) {
+			$html = $cb( $html, array( 'context' => array( 'postId' => 7 ) ) );
+		}
+
+		$this->assertMatchesRegularExpression( '/datetime="\d{4}-\d{2}-\d{2}T\d{2}:\d{2}"/', $html, 'ISO 8601' );
+	}
+
+	/**
 	 * Sin el enlace del tema, el contenido pasa intacto.
 	 */
 	public function test_leer_mas_ajeno_pasa_intacto(): void {

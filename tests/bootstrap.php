@@ -52,6 +52,11 @@ if ( ! function_exists( 'add_filter' ) ) {
 		// comprobar que un valor configurado SI se sustituye.
 		$GLOBALS['convoca_test_filtros'][ $h ][] = $c;
 		return true; } }
+if ( ! function_exists( 'current_time' ) ) {
+	// Fecha local del sitio; las pruebas pueden fijarla en convoca_test_ahora.
+	function current_time( $formato = 'mysql' ) {
+		$ahora = $GLOBALS['convoca_test_ahora'] ?? '2026-06-01 12:00:00';
+		return 'Y-m-d H:i' === $formato ? substr( $ahora, 0, 16 ) : $ahora; } }
 if ( ! function_exists( 'add_theme_support' ) ) {
 	function add_theme_support( $f, ...$a ) {
 		$GLOBALS['convoca_test_theme_support'][ $f ] = $a[0] ?? true;
@@ -557,6 +562,10 @@ if ( ! function_exists( 'register_nav_menus' ) ) {
 	function register_nav_menus( $ubicaciones ) {
 		$GLOBALS['convoca_test_ubicaciones_menus'] = $ubicaciones;
 		return true; } }
+if ( ! function_exists( 'wp_date' ) ) {
+	// Formatea en la zona del sitio, como `wp_date()` de WordPress.
+	function wp_date( $formato, $ts = null ) {
+		return date_i18n( $formato, $ts ); } }
 if ( ! function_exists( 'date_i18n' ) ) {
 	function date_i18n( $formato, $ts = null ) {
 		// Copia el contrato en lo que el tema usa (formatear una marca de tiempo en la zona del
