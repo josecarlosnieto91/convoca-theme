@@ -1,0 +1,14 @@
+/* Selector de idioma del tema Convoca (theme#46).
+   Antes vivía inline en `wp_head` de todas las páginas; ahora se encola solo si hay WPML. */
+.convoca-lang-switcher { position:relative; display:inline-flex; align-items:center; }
+.convoca-lang-switcher__toggle { display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border:1px solid rgba(255,135,0,0.25); border-radius:20px; background:rgba(255,135,0,0.08); cursor:pointer; font-size:0.75rem; font-weight:700; line-height:1; color:inherit; transition:background 0.2s ease, border-color 0.2s ease; }
+.convoca-lang-switcher__toggle:hover { background:rgba(255,135,0,0.16); border-color:rgba(255,135,0,0.45); }
+.convoca-lang-switcher__globe { font-size:0.8rem; }
+.convoca-lang-switcher__code { letter-spacing:0.04em; }
+.convoca-lang-switcher__caret { font-size:0.6rem; opacity:0.7; }
+.convoca-lang-switcher__dropdown { display:none; position:absolute; top:calc(100% + 6px); right:0; z-index:999; min-width:130px; margin:0; padding:6px; list-style:none; background:#1A0B16; border:1px solid rgba(255,135,0,0.18); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.45); }
+.convoca-lang-switcher--dropdown.is-open .convoca-lang-switcher__dropdown { display:block; }
+.convoca-lang-switcher__item { margin:0; padding:0; }
+.convoca-lang-switcher__link { display:block; padding:7px 12px; font-size:0.8rem; font-weight:600; text-decoration:none; opacity:0.75; border-radius:6px; white-space:nowrap; }
+.convoca-lang-switcher__link:hover { opacity:1; background:rgba(255,135,0,0.12); }
+.convoca-lang-switcher__link.is-active { opacity:1; color:#FF8700; }

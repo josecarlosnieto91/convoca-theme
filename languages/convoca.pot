@@ -709,13 +709,7 @@ msgid "Sección con el formulario de inscripción de UNA actividad, para la entr
 msgstr ""
 
 #: patterns/inscripcion-anuncio.php:30
-msgid "Apúntate a esta actividad"
-msgstr ""
-
 #: patterns/inscripcion-anuncio.php:34
-msgid "Elige la actividad en el bloque de aquí abajo: en cuanto la indiques, su formulario aparece en este mismo sitio. Si eres socio, el descuento se aplica solo."
-msgstr ""
-
 #: patterns/pricing-grid.php
 msgctxt "Pattern title"
 msgid "Pricing grid (memberships)"
@@ -1144,4 +1138,31 @@ msgstr ""
 #: theme.json
 msgctxt "Custom template name"
 msgid "Full Width Page"
+msgstr ""
+
+#: patterns/inscripcion-anuncio.php
+msgid "Sign up for this activity"
+msgstr ""
+
+#: patterns/inscripcion-anuncio.php
+msgid ""
+"Choose the activity in the block below: as soon as you pick it, its form "
+"appears right here. If you are a member, the discount is applied "
+"automatically."
+msgstr ""
+
+#: patterns/proximas-actividades.php
+msgid "spots"
+msgstr ""
+
+#: patterns/inscripcion-actividad.php
+msgid "Date:"
+msgstr ""
+
+#: patterns/inscripcion-actividad.php
+msgid "Spots:"
+msgstr ""
+
+#: patterns/inscripcion-actividad.php
+msgid "Price:"
 msgstr ""

@@ -579,7 +579,12 @@ function convoca_dark_mode_inline_init(): void {
 			try {
 				const mode = localStorage.getItem('convoca-theme-mode') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
 				if (mode === 'dark') document.documentElement.classList.add('dark-mode'), document.body.classList.add('dark-mode');
-			} catch (e) {}
+			} catch (e) {
+				// `localStorage` lanza cuando las cookies están bloqueadas o en navegación privada.
+				// Si pasa, la página se queda en claro y ya está: no hay nada que reparar aquí, y
+				// avisar por consola en cada visita es ruido que nadie lee (theme#45). El comentario
+				// está para que el `catch` vacío no parezca un descuido.
+			}
 		})();
 	</script>
 	<?php
@@ -591,6 +596,22 @@ add_action( 'wp_head', 'convoca_dark_mode_inline_init', 1 );
  */
 
 // ─── Process shortcodes in rendered blocks (FSE compatibility) ───
+
+/**
+ * ¿Cambió el mapa de textos desde la última vez?
+ *
+ * El regex de traducción se construye una vez por petición (theme#42), y en producción el mapa no
+ * cambia: lo arman filtros que ya están puestos. Pero en las pruebas cada caso cambia el catálogo, y
+ * sin esta comprobación el segundo caso seguiría con el regex del primero. Comparar una huella es
+ * más barato que reconstruir el regex en cada bloque.
+ *
+ * @return bool
+ */
+function convoca_theme_textos_cache_vieja(): bool {
+	$huella = md5( (string) wp_json_encode( convoca_theme_textos_de_plantillas() ) );
+
+	return ( $GLOBALS['convoca_theme_textos_cache_huella'] ?? '' ) !== $huella;
+}
 
 /**
  * Core/read-more appends the post title after content ("Más información : Título").
@@ -900,19 +921,47 @@ function convoca_theme_traduce_textos_de_plantillas( $block_content ) {
 		return $block_content;
 	}
 
-	foreach ( convoca_theme_textos_de_plantillas() as $original => $traducido ) {
-		if ( $traducido === $original ) {
-			continue;
+	// Un solo regex con todos los textos, construido una vez (theme#42).
+	//
+	// Antes era un `preg_replace` por cada par texto→traducción y por cada bloque: con ~100 textos en
+	// el mapa y veinte bloques por página son dos mil pasadas de regex sobre el HTML ya construido, y
+	// casi todas para no encontrar nada. Ahora es una pasada por bloque y el regex se construye una
+	// vez por petición.
+	static $regex = null;
+	static $mapa  = null;
+
+	if ( null === $regex || convoca_theme_textos_cache_vieja() ) {
+		$mapa   = convoca_theme_textos_de_plantillas();
+		$partes = array();
+
+		foreach ( $mapa as $original => $traducido ) {
+			// Los que no cambian y los que llevan ángulos (romperían el patrón y el marcado) no entran.
+			if ( $traducido === $original || strpbrk( (string) $original, '<>' ) !== false ) {
+				continue;
+			}
+
+			$partes[] = preg_quote( (string) $original, '/' );
 		}
 
-		$block_content = preg_replace(
-			'/>\s*' . preg_quote( $original, '/' ) . '\s*</',
-			'>' . str_replace( array( '\\', '$' ), array( '\\\\', '\\$' ), $traducido ) . '<',
-			$block_content
-		);
+		// El texto va en un grupo **capturante** (el 2): es lo que el callback necesita para buscar su
+		// traducción. Los dos `\s*` de los lados se comen el aire del marcado.
+		$regex = array() === $partes ? '' : '/>(\s*)(' . implode( '|', $partes ) . ')(\s*)</';
+
+		$GLOBALS['convoca_theme_textos_cache_huella'] = md5( (string) wp_json_encode( $mapa ) );
 	}
 
-	return (string) $block_content;
+	if ( '' === $regex ) {
+		return $block_content;
+	}
+
+	return (string) preg_replace_callback(
+		$regex,
+		static function ( $coincidencia ) use ( $mapa ) {
+			// Los espacios del marcado (`<p> Latest </p>`) se comen: el rótulo es el texto, no el aire.
+			return '>' . $mapa[ $coincidencia[2] ] . '<';
+		},
+		$block_content
+	);
 }
 
 add_filter( 'render_block', 'convoca_theme_traduce_textos_de_plantillas', 10, 1 );
@@ -963,8 +1012,13 @@ function convoca_theme_titulo_de_busqueda( $titulo ) {
 		return $titulo;
 	}
 
-	$buscado = get_search_query();
-	if ( '' === trim( (string) $buscado ) ) {
+	// `get_search_query()` devuelve `false` cuando no hay búsqueda, y el texto que llega va crudo al
+	// título del documento (theme#41): lo que escribe el visitante en el buscador acababa dentro de
+	// un `<title>` sin escapar. `get_search_query( true )` escapa para el atributo; aquí va `esc_html`
+	// porque el destino es contenido, no un atributo.
+	$buscado = esc_html( (string) get_search_query() );
+
+	if ( '' === trim( $buscado ) ) {
 		return __( 'Buscar en la web', 'convoca' );
 	}
 

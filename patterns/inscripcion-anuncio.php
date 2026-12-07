@@ -27,11 +27,11 @@
 	style="padding-top:var(--wp--preset--spacing--50);padding-bottom:var(--wp--preset--spacing--50)">
 
 	<!-- wp:heading {"textColor":"violeta","fontFamily":"display"} -->
-	<h2 class="wp-block-heading has-violeta-color has-text-color has-display-font-family"><?php esc_html_e( 'Apúntate a esta actividad', 'convoca' ); ?></h2>
+	<h2 class="wp-block-heading has-violeta-color has-text-color has-display-font-family"><?php esc_html_e( 'Sign up for this activity', 'convoca' ); ?></h2>
 	<!-- /wp:heading -->
 
-	<!-- wp:paragraph {"style":{"color":{"text":"#555555"}}} -->
-	<p style="color:#555555"><?php esc_html_e( 'Elige la actividad en el bloque de aquí abajo: en cuanto la indiques, su formulario aparece en este mismo sitio. Si eres socio, el descuento se aplica solo.', 'convoca' ); ?></p>
+	<!-- wp:paragraph {"style":{"color":{"text":"var(--wp--preset--color--gris-texto)"}}} -->
+	<p class="has-gris-texto-color has-text-color"><?php esc_html_e( 'Choose the activity in the block below: as soon as you pick it, its form appears right here. If you are a member, the discount is applied automatically.', 'convoca' ); ?></p>
 	<!-- /wp:paragraph -->
 
 	<!-- wp:group {"className":"convoca-form","style":{"border":{"radius":"12px","width":"2px","color":"var:preset|color|naranja"},"spacing":{"padding":{"top":"var:preset|spacing|30","bottom":"var:preset|spacing|30","left":"var:preset|spacing|30","right":"var:preset|spacing|30"}}},"layout":{"type":"constrained"}} -->

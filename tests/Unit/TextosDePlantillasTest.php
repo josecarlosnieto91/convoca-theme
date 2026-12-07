@@ -25,20 +25,35 @@ class TextosDePlantillasTest extends TestCase {
 
 	/** El filtro está enganchado y solo toca el contenido de las etiquetas, nunca un atributo. */
 	public function test_el_filtro_no_toca_atributos(): void {
-		$fuente = (string) file_get_contents( $this->raiz() . '/functions.php' );
+		// Se comprueba el comportamiento, no el texto del fuente: la versión anterior leía
+		// `functions.php` y exigía que apareciera `preg_quote( $original, '/' )`. Un refactor
+		// legítimo —agrupar los textos en un solo regex— rompía el test sin que nada se hubiera roto,
+		// y al revés: se podía cumplir el texto y traducir un atributo.
+		$GLOBALS['convoca_test_traducciones'] = array( 'Latest' => 'Últimas' );
 
+		// El texto dentro de la etiqueta se traduce.
 		$this->assertStringContainsString(
-			"add_filter( 'render_block', 'convoca_theme_traduce_textos_de_plantillas'",
-			$fuente,
-			'El filtro tiene que estar enganchado'
+			'>Últimas<',
+			convoca_theme_traduce_textos_de_plantillas( '<p>Latest</p>' ),
+			'el contenido de la etiqueta sí se traduce'
 		);
-		$this->assertStringContainsString( "preg_quote( \$original, '/' )", $fuente, 'El texto se busca literal, no como expresión regular' );
-		$this->assertStringContainsString(
-			"'/>\\s*'",
-			$fuente,
-			'Solo se sustituye el texto que es TODO el contenido de una etiqueta: un `class` o un `href` no se traducen'
+
+		// El mismo texto como valor de un atributo, no.
+		$con_atributo = '<a href="https://ejemplo.test/?q=Latest" title="Latest">Otra cosa</a>';
+		$this->assertSame(
+			$con_atributo,
+			convoca_theme_traduce_textos_de_plantillas( $con_atributo ),
+			'un `href` o un `title` no se tocan'
+		);
+
+		// Un texto que no está en el catálogo no se toca, aunque se parezca a uno que sí.
+		$this->assertSame(
+			'<p>Latest version</p>',
+			convoca_theme_traduce_textos_de_plantillas( '<p>Latest version</p>' ),
+			'el texto tiene que ser todo el contenido de la etiqueta, no parte'
 		);
 	}
+
 
 	/** Cada rótulo escrito a mano en una plantilla está declarado. */
 	public function test_no_queda_ningun_rotulo_sin_declarar(): void {

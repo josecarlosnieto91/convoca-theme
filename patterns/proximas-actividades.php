@@ -54,7 +54,7 @@
 						<!-- wp:convoca-common/post-meta-field {"metaField":"_convoca_fecha_inicio","type":"date"} /-->
 					</p>
 					<!-- /wp:paragraph -->
-					<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.85rem","color":{"text":"#666666"}}}} -->
+					<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.85rem","color":{"text":"var(--wp--preset--color--gris-texto)"}}}} -->
 					<p class="has-custom-font-size convoca-card-meta" style="font-size:0.85rem">
 						<span class="dashicons dashicons-location" style="vertical-align:middle"></span>
 						<!-- wp:convoca-common/post-meta-field {"metaField":"_convoca_ubicacion"} /-->
@@ -69,9 +69,9 @@
 						<!-- wp:convoca-common/post-meta-field {"metaField":"_convoca_precio_general","type":"price"} /-->
 					</p>
 					<!-- /wp:paragraph -->
-					<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.8rem","color":{"text":"#888888"}}}} -->
+					<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.8rem","color":{"text":"var(--wp--preset--color--gris-texto)"}}}} -->
 					<p class="convoca-card-meta" style="font-size:0.8rem">
-						<!-- wp:convoca-common/post-meta-field {"metaField":"_convoca_plazas_disponibles"} /--> spots
+						<!-- wp:convoca-common/post-meta-field {"metaField":"_convoca_plazas_disponibles"} /--> <?php esc_html_e( 'spots', 'convoca' ); ?>
 					</p>
 					<!-- /wp:paragraph -->
 				</div>
@@ -88,7 +88,7 @@
 		<!-- /wp:post-template -->
 
 		<!-- wp:query-no-results -->
-		<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"1rem"},"color":{"text":"#777777"}}} -->
+		<!-- wp:paragraph {"align":"center","style":{"typography":{"fontSize":"1rem"},"color":{"text":"var(--wp--preset--color--gris-texto)"}}} -->
 		<p class="has-text-align-center convoca-card-meta" style="font-size:1rem"><?php esc_html_e( 'No activities are scheduled right now. Check back soon!', 'convoca' ); ?></p>
 		<!-- /wp:paragraph -->
 		<!-- /wp:query-no-results -->

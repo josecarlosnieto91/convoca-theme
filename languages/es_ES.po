@@ -1145,3 +1145,27 @@ msgstr "Buscar…"
 
 msgid "Search"
 msgstr "Buscar"
+
+msgid "Sign up for this activity"
+msgstr "Apúntate a esta actividad"
+
+msgid ""
+"Choose the activity in the block below: as soon as you pick it, its form "
+"appears right here. If you are a member, the discount is applied "
+"automatically."
+msgstr ""
+"Elige la actividad en el bloque de aquí abajo: en cuanto la indiques, su "
+"formulario aparece en este mismo sitio. Si eres socio, el descuento se aplica "
+"solo."
+
+msgid "spots"
+msgstr "plazas"
+
+msgid "Date:"
+msgstr "Fecha:"
+
+msgid "Spots:"
+msgstr "Plazas:"
+
+msgid "Price:"
+msgstr "Precio:"

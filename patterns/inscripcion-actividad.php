@@ -34,15 +34,20 @@
 			<!-- wp:heading {"fontSize":"x-large","textColor":"violeta"} -->
 			<h2 class="wp-block-heading has-x-large-font-size has-violeta-color has-text-color"><?php esc_html_e( 'Activity information', 'convoca' ); ?></h2>
 			<!-- /wp:heading -->
-			<!-- wp:paragraph {"style":{"color":{"text":"#555555"}}} -->
-			<p style="color:#555555"><?php esc_html_e( 'Fill in the form to sign up for this activity. If you are a member, the discount is applied automatically.', 'convoca' ); ?></p>
+			<!-- wp:paragraph {"style":{"color":{"text":"var(--wp--preset--color--gris-texto)"}}} -->
+			<p class="has-gris-texto-color has-text-color"><?php esc_html_e( 'Fill in the form to sign up for this activity. If you are a member, the discount is applied automatically.', 'convoca' ); ?></p>
 			<!-- /wp:paragraph -->
-			<!-- wp:list {"style":{"color":{"text":"#666666"}}} -->
-			<ul style="color:#666666">
-				<li><strong><?php esc_html_e( '📅 Date:', 'convoca' ); ?></strong> [convoca_actividad_meta field="fecha_inicio"]</li>
+			<!-- wp:list {"style":{"color":{"text":"var(--wp--preset--color--gris-texto)"}}} -->
+			<ul class="has-gris-texto-color has-text-color">
+				<?php
+				// El emoji va **fuera** de la cadena traducible (theme#51): dentro, el traductor lo ve
+				// como parte del texto y lo mueve, lo duplica o lo borra, y la misma cadena cambia de
+				// significado en cada idioma. Separado, se traduce solo la palabra.
+				?>
+				<li><strong><span aria-hidden="true">📅</span> <?php esc_html_e( 'Date:', 'convoca' ); ?></strong> [convoca_actividad_meta field="fecha_inicio"]</li>
 				<li><strong><?php esc_html_e( '📍 Location:', 'convoca' ); ?></strong> [convoca_actividad_meta field="ubicacion"]</li>
-				<li><strong><?php esc_html_e( '👥 Spots:', 'convoca' ); ?></strong> <?php /* translators: 1: plazas disponibles, 2: plazas totales. */ printf( esc_html__( '%1$s available out of %2$s', 'convoca' ), '[convoca_actividad_meta field="plazas_disponibles"]', '[convoca_actividad_meta field="plazas_totales"]' ); ?></li>
-				<li><strong><?php esc_html_e( '💰 Price:', 'convoca' ); ?></strong> <?php /* translators: 1: precio general, 2: precio para socios. */ printf( esc_html__( '%1$s€ (member: %2$s€)', 'convoca' ), '[convoca_actividad_meta field="precio_general"]', '[convoca_actividad_meta field="precio_socio"]' ); ?></li>
+				<li><strong><span aria-hidden="true">👥</span> <?php esc_html_e( 'Spots:', 'convoca' ); ?></strong> <?php /* translators: 1: plazas disponibles, 2: plazas totales. */ printf( esc_html__( '%1$s available out of %2$s', 'convoca' ), '[convoca_actividad_meta field="plazas_disponibles"]', '[convoca_actividad_meta field="plazas_totales"]' ); ?></li>
+				<li><strong><span aria-hidden="true">💰</span> <?php esc_html_e( 'Price:', 'convoca' ); ?></strong> <?php /* translators: 1: precio general, 2: precio para socios. */ printf( esc_html__( '%1$s€ (member: %2$s€)', 'convoca' ), '[convoca_actividad_meta field="precio_general"]', '[convoca_actividad_meta field="precio_socio"]' ); ?></li>
 			</ul>
 			<!-- /wp:list -->
 		</div>

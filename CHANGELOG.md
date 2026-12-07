@@ -1,3 +1,50 @@
+## [2.9.57] — 2026-12-07
+
+### Rendimiento
+
+- **Una sola pasada para traducir los textos de las plantillas (#42).** Era un `preg_replace` por
+  cada par texto→traducción y por cada bloque: con ~100 textos y veinte bloques son dos mil pasadas
+  de regex sobre el HTML ya construido, casi todas para no encontrar nada. Ahora un único regex con
+  todos los textos, construido una vez por petición, y un callback que sustituye.
+- **El CSS y el JS del selector de idioma salen de `wp_head` (#46).** Iban inline en **todas** las
+  páginas —unas cincuenta líneas por respuesta, también en las que no tienen selector— y sin poder
+  cachearse. Ahora son `assets/css/lang-switcher.css` y `assets/js/lang-switcher.js`, encolados solo
+  si WPML tiene más de un idioma.
+
+### Textos
+
+- **Los msgids de los patrones, en inglés (#52).** `inscripcion-anuncio.php` tenía las cadenas en
+  español y el resto de patrones en inglés: no se traducían a otros idiomas ni coincidían con el
+  `.pot`. Traducidas y añadidas al `es_ES.po`.
+- **«spots», «Date:», «Spots:» y «Price:» se traducen (#49, #51).** Estaban en español/inglés suelto
+  dentro de patrones con el resto traducido.
+- **Los emojis salen de las cadenas traducibles (#51).** 📅 👥 💰 iban dentro del `msgid`: el
+  traductor los ve como texto y los mueve, los duplica o los borra. Ahora van en un `<span>` con
+  `aria-hidden`, fuera de la cadena.
+
+### Estilos
+
+- **Los grises fijos de los patrones pasan a la paleta (#53).** `#555555`, `#666666`, `#888888` y
+  `#777777` en `style` inline ignoraban `theme.json`: en modo oscuro el texto quedaba con un
+  contraste que nadie eligió. Ahora `has-gris-texto-color`, que es un slug de la paleta y se puede
+  redefinir por variación de estilo.
+- **El distintivo «Popular» es contenido, no un `data-*` (#50).** `data-distintivo` no figuraba en el
+  comentario JSON del bloque `wp:group`, así que el editor podía verlo como «contenido inesperado» y
+  descartarlo al reabrir la plantilla. Ahora es un `<p>` dentro de la tarjeta.
+
+### Búsqueda
+
+- **El título de búsqueda escapa lo que escribe el visitante (#41).** `get_search_query()` iba crudo
+  al `<title>`.
+- **El `catch` vacío del modo oscuro explica por qué está vacío (#45).** `localStorage` lanza en
+  navegación privada y no hay nada que reparar; sin comentario, parecía un descuido.
+
+### Pruebas
+
+196 pruebas, 521 aserciones. Dos tests de `TextosDePlantillasTest` se reescribieron de
+comportamiento: verificaban el **texto del fuente** (`preg_quote( $original, '/' )`) y se rompían con
+cualquier refactor legítimo, incluso cuando nada había dejado de funcionar.
+
 ## [2.9.56] — 2026-12-06
 
 ### Corregido

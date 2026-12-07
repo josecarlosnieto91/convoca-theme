@@ -70,7 +70,16 @@
 		<!-- wp:column -->
 		<div class="wp-block-column">
 			<!-- wp:group {"className":"convoca-price-card featured","layout":{"type":"constrained"}} -->
-			<div class="wp-block-group convoca-price-card featured" data-distintivo="<?php esc_attr_e( 'Popular', 'convoca' ); ?>">
+			<div class="wp-block-group convoca-price-card featured">
+				<?php
+				// El distintivo es contenido, no un atributo inventado (theme#50).
+				//
+				// `data-distintivo` no figuraba en el comentario JSON del bloque `wp:group`, así que
+				// el editor lo veía como «contenido inesperado» al reabrir la plantilla y podía
+				// descartarlo. Como `<p>` dentro del grupo es contenido de verdad: el editor lo
+				// respeta y el texto se traduce por el camino normal.
+				?>
+				<p class="convoca-price-card__distintivo"><?php esc_html_e( 'Popular', 'convoca' ); ?></p>
 				<!-- wp:heading {"level":3,"textAlign":"center"} -->
 				<h3 class="wp-block-heading has-text-align-center"></h3><!-- /wp:heading -->
 				<!-- wp:paragraph {"align":"center","className":"price-amount"} -->

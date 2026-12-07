@@ -262,64 +262,36 @@ function convoca_theme_lang_switcher_block( $block_content, $block ) {
  * Estilos del selector de idioma (inline para no depender de assets compilados).
  */
 function convoca_theme_lang_switcher_styles(): void {
-	echo '<style>
-    .convoca-lang-switcher { position:relative; display:inline-flex; align-items:center; }
-    .convoca-lang-switcher__toggle { display:inline-flex; align-items:center; gap:4px; padding:4px 10px; border:1px solid rgba(255,135,0,0.25); border-radius:20px; background:rgba(255,135,0,0.08); cursor:pointer; font-size:0.75rem; font-weight:700; line-height:1; color:inherit; transition:background 0.2s ease, border-color 0.2s ease; }
-    .convoca-lang-switcher__toggle:hover { background:rgba(255,135,0,0.16); border-color:rgba(255,135,0,0.45); }
-    .convoca-lang-switcher__globe { font-size:0.8rem; }
-    .convoca-lang-switcher__code { letter-spacing:0.04em; }
-    .convoca-lang-switcher__caret { font-size:0.6rem; opacity:0.7; }
-    .convoca-lang-switcher__dropdown { display:none; position:absolute; top:calc(100% + 6px); right:0; z-index:999; min-width:130px; margin:0; padding:6px; list-style:none; background:#1A0B16; border:1px solid rgba(255,135,0,0.18); border-radius:10px; box-shadow:0 8px 24px rgba(0,0,0,0.45); }
-    .convoca-lang-switcher--dropdown.is-open .convoca-lang-switcher__dropdown { display:block; }
-    .convoca-lang-switcher__item { margin:0; padding:0; }
-    .convoca-lang-switcher__link { display:block; padding:7px 12px; font-size:0.8rem; font-weight:600; text-decoration:none; opacity:0.75; border-radius:6px; white-space:nowrap; }
-    .convoca-lang-switcher__link:hover { opacity:1; background:rgba(255,135,0,0.12); }
-    .convoca-lang-switcher__link.is-active { opacity:1; color:#FF8700; }
-    </style>
-    <script>
-    (function () {
-        function positionDropdown(li) {
-            var dd = li.querySelector(".convoca-lang-switcher__dropdown");
-            var toggle = li.querySelector(".convoca-lang-switcher__toggle");
-            if (!dd || !toggle) return;
-            var tr = toggle.getBoundingClientRect();
-            // Fixed positioning escapes the sticky header stacking context.
-            dd.style.position = "fixed";
-            dd.style.top = (tr.bottom + 6) + "px";
-            dd.style.right = (window.innerWidth - tr.right) + "px";
-            dd.style.left = "auto";
-        }
-        function closeAll(except) {
-            document.querySelectorAll(".convoca-lang-switcher--dropdown.is-open").forEach(function (li) {
-                if (li !== except) {
-                    li.classList.remove("is-open");
-                    var b = li.querySelector(".convoca-lang-switcher__toggle");
-                    if (b) b.setAttribute("aria-expanded", "false");
-                }
-            });
-        }
-        document.addEventListener("click", function (e) {
-            var toggle = e.target.closest(".convoca-lang-switcher__toggle");
-            if (!toggle) {
-                closeAll(null);
-                return;
-            }
-            var li = toggle.closest(".convoca-lang-switcher--dropdown");
-            var wasOpen = li.classList.contains("is-open");
-            closeAll(li);
-            var open = !wasOpen;
-            li.classList.toggle("is-open", open);
-            toggle.setAttribute("aria-expanded", open ? "true" : "false");
-            if (open) positionDropdown(li);
-        });
-        window.addEventListener("resize", function () {
-            var open = document.querySelector(".convoca-lang-switcher--dropdown.is-open");
-            if (open) positionDropdown(open);
-        });
-        window.addEventListener("scroll", function () {
-            var open = document.querySelector(".convoca-lang-switcher--dropdown.is-open");
-            if (open) positionDropdown(open);
-        });
-    })();
-    </script>';
+	// Antes esto era un `<style>` y un `<script>` inline en `wp_head` de **todas** las páginas
+	// (theme#46): unas cincuenta líneas en cada respuesta, también en las que no tienen selector de
+	// idioma —que son todas las de un sitio sin WPML—, y sin poder cachearse.
+	//
+	// Ahora son ficheros que el navegador guarda, y solo se encolan si hay más de un idioma, que es
+	// cuando el selector puede aparecer.
+	if ( ! function_exists( 'icl_get_languages' ) ) {
+		return;
+	}
+
+	$idiomas = icl_get_languages( 'skip_missing=0' );
+
+	if ( ! is_array( $idiomas ) || count( $idiomas ) < 2 ) {
+		return;
+	}
+
+	$version = (string) wp_get_theme()->get( 'Version' );
+
+	wp_enqueue_style(
+		'convoca-lang-switcher',
+		get_template_directory_uri() . '/assets/css/lang-switcher.css',
+		array(),
+		$version
+	);
+
+	wp_enqueue_script(
+		'convoca-lang-switcher',
+		get_template_directory_uri() . '/assets/js/lang-switcher.js',
+		array(),
+		$version,
+		true
+	);
 }

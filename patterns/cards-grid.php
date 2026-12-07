@@ -54,8 +54,8 @@
 					style="padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)">
 					<!-- wp:heading {"level":3} -->
 					<h3 class="wp-block-heading"></h3><!-- /wp:heading -->
-					<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.95rem"},"color":{"text":"#555555"}}} -->
-					<p style="color:#555555;font-size:0.95rem"></p><!-- /wp:paragraph -->
+					<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.95rem"},"color":{"text":"var(--wp--preset--color--gris-texto)"}}} -->
+					<p class="has-gris-texto-color has-text-color" style="font-size:0.95rem"></p><!-- /wp:paragraph -->
 					<!-- wp:buttons -->
 					<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline","fontSize":"small"} -->
 						<div class="wp-block-button is-style-outline"><a
@@ -82,8 +82,8 @@
 					style="padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)">
 					<!-- wp:heading {"level":3} -->
 					<h3 class="wp-block-heading"></h3><!-- /wp:heading -->
-					<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.95rem"},"color":{"text":"#555555"}}} -->
-					<p style="color:#555555;font-size:0.95rem"></p><!-- /wp:paragraph -->
+					<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.95rem"},"color":{"text":"var(--wp--preset--color--gris-texto)"}}} -->
+					<p class="has-gris-texto-color has-text-color" style="font-size:0.95rem"></p><!-- /wp:paragraph -->
 					<!-- wp:buttons -->
 					<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline","fontSize":"small"} -->
 						<div class="wp-block-button is-style-outline"><a
@@ -110,8 +110,8 @@
 					style="padding-top:var(--wp--preset--spacing--20);padding-right:var(--wp--preset--spacing--30);padding-bottom:var(--wp--preset--spacing--30);padding-left:var(--wp--preset--spacing--30)">
 					<!-- wp:heading {"level":3} -->
 					<h3 class="wp-block-heading"></h3><!-- /wp:heading -->
-					<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.95rem"},"color":{"text":"#555555"}}} -->
-					<p style="color:#555555;font-size:0.95rem"></p><!-- /wp:paragraph -->
+					<!-- wp:paragraph {"style":{"typography":{"fontSize":"0.95rem"},"color":{"text":"var(--wp--preset--color--gris-texto)"}}} -->
+					<p class="has-gris-texto-color has-text-color" style="font-size:0.95rem"></p><!-- /wp:paragraph -->
 					<!-- wp:buttons -->
 					<div class="wp-block-buttons"><!-- wp:button {"className":"is-style-outline","fontSize":"small"} -->
 						<div class="wp-block-button is-style-outline"><a
