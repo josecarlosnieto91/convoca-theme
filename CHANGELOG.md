@@ -1,3 +1,11 @@
+## [2.9.58] — 2026-12-07
+
+### Traducciones
+
+- **Catálogo gettext al día.** El `.pot` se regenera con `wp i18n make-pot` contra la versión
+  actual: las cadenas nuevas existen para quien traduce y las referencias apuntan a ficheros que
+  están en el repositorio.
+
 ## [2.9.57] — 2026-12-07
 
 ### Rendimiento
