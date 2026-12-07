@@ -2,474 +2,486 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Convoca 2.9.53\n"
-"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/convoca\n"
-"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
-"Language-Team: LANGUAGE <LL@li.org>\n"
-"MIME-Version: 1.0\n"
-"Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-09T06:47:37+00:00\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"MIME-Version: 1.0\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
-"X-Generator: WP-CLI 2.12.0\n"
+"POT-Creation-Date: 2026-12-07T12:26:34+00:00\n"
+"Project-Id-Version: Convoca 2.9.57\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/convoca-theme\n"
 "X-Domain: convoca\n"
+"X-Generator: WP-CLI 3.0.1\n"
 
 #. Theme Name of the theme
-#: style.css
-#: functions.php:152
+#: style.css:2
+#: functions.php:144
 msgid "Convoca"
 msgstr ""
 
 #. Theme URI of the theme
-#: style.css
+#: style.css:3
 msgid "https://getconvoca.app"
 msgstr ""
 
 #. Description of the theme
-#: style.css
+#: style.css:6
 msgid "FSE (Full Site Editing) theme, block-based, WCAG 2.1 AA, responsive."
 msgstr ""
 
 #. Author of the theme
-#: style.css
+#: style.css:4
 msgid "Jose Carlos Nieto Ramos"
 msgstr ""
 
 #. Author URI of the theme
-#: style.css
+#: style.css:5
 msgid "https://josecarlosnietoramos.com"
 msgstr ""
 
+#: functions.php:145
+msgid "Convoca theme patterns."
+msgstr ""
+
+#: functions.php:151
+msgid "Convoca — Layout"
+msgstr ""
+
+#: functions.php:152
+msgid "Full-page sections."
+msgstr ""
+
+#: functions.php:167
+msgid "Lead"
+msgstr ""
+
+#: functions.php:176
+msgid "Card"
+msgstr ""
+
+#: functions.php:185
+msgid "Coordinator box"
+msgstr ""
+
+#: functions.php:194
+msgid "Frosted glass"
+msgstr ""
+
+#: functions.php:203
+msgid "Topographic overlay"
+msgstr ""
+
+#: functions.php:212
+msgid "Convoca table"
+msgstr ""
+
+#: functions.php:221
+msgid "Secondary"
+msgstr ""
+
+#: functions.php:230
+msgid "Elevated"
+msgstr ""
+
+#: functions.php:399
+#: functions.php:400
+msgid "Convoca Help"
+msgstr ""
+
+#: functions.php:420
+msgid "Templates can only be reset once per hour. Please wait a few minutes."
+msgstr ""
+
+#: functions.php:422
+msgid "You are not allowed to reset the templates."
+msgstr ""
+
 #. translators: %d: number of templates and template parts reset.
-#: functions.php:96
+#: functions.php:429
 #, php-format
 msgid "Reset %d templates and template parts. They will now be read directly from the theme files."
 msgstr ""
 
-#: functions.php:153
-msgid "Convoca theme patterns."
-msgstr ""
-
-#: functions.php:159
-msgid "Convoca — Layout"
-msgstr ""
-
-#: functions.php:160
-msgid "Full-page sections."
-msgstr ""
-
-#: functions.php:175
-msgid "Lead"
-msgstr ""
-
-#: functions.php:184
-msgid "Card"
-msgstr ""
-
-#: functions.php:193
-msgid "Coordinator box"
-msgstr ""
-
-#: functions.php:202
-msgid "Frosted glass"
-msgstr ""
-
-#: functions.php:211
-msgid "Topographic overlay"
-msgstr ""
-
-#: functions.php:220
-msgid "Convoca table"
-msgstr ""
-
-#: functions.php:229
-msgid "Secondary"
-msgstr ""
-
-#: functions.php:238
-msgid "Elevated"
-msgstr ""
-
-#: functions.php:407
-#: functions.php:408
-msgid "Convoca Help"
-msgstr ""
-
-#: functions.php:423
+#: functions.php:437
 msgid "Settings & Help — Convoca Theme"
 msgstr ""
 
 #. translators: %s: version of the installed theme.
-#: functions.php:427
+#: functions.php:441
 #, php-format
 msgid "Welcome to Convoca v%s"
 msgstr ""
 
 #. translators: %s: version of the installed theme.
-#: functions.php:428
+#: functions.php:442
 msgid "This is an FSE (Full Site Editing) theme for associations and community groups. Here you will find a quick start guide."
 msgstr ""
 
-#: functions.php:438
+#: functions.php:452
 msgid "Theme information"
 msgstr ""
 
-#: functions.php:441
+#: functions.php:455
 msgid "Version:"
 msgstr ""
 
-#: functions.php:442
+#: functions.php:456
 msgid "Author:"
 msgstr ""
 
-#: functions.php:443
+#: functions.php:457
 msgid "Documentation:"
 msgstr ""
 
-#: functions.php:443
+#: functions.php:457
 msgid "View the GitHub wiki"
 msgstr ""
 
-#: functions.php:446
+#: functions.php:460
 msgid "Open Site Editor (FSE)"
 msgstr ""
 
-#: functions.php:451
+#: functions.php:465
 msgid "Templates & Pages Guide"
 msgstr ""
 
-#: functions.php:453
+#: functions.php:467
 msgid "Activity Page"
 msgstr ""
 
-#: functions.php:454
+#: functions.php:468
 msgid "Use the \"Activity Page\" template for pages that describe a specific activity. It automatically includes the registration form."
 msgstr ""
 
-#: functions.php:456
+#: functions.php:470
 msgid "Project Page"
 msgstr ""
 
-#: functions.php:457
+#: functions.php:471
 msgid "Use the \"Project Page\" template for long-running project sections. It includes project-specific metadata."
 msgstr ""
 
-#: functions.php:460
+#: functions.php:474
 msgid "Note:"
 msgstr ""
 
-#: functions.php:460
+#: functions.php:474
 msgid "If the templates do not display correctly, you can try resetting them."
 msgstr ""
 
-#: functions.php:461
+#: functions.php:475
 msgid "Are you sure? This will delete any customization you made in the Site Editor and revert to the theme files."
 msgstr ""
 
-#: functions.php:461
+#: functions.php:478
 msgid "Reset templates to factory defaults"
 msgstr ""
 
-#: functions.php:467
+#: functions.php:485
 msgid "Convoca patterns"
 msgstr ""
 
-#: functions.php:469
+#: functions.php:487
 msgid "You can insert these pre-designed blocks from the editor (+) > Patterns > Convoca:"
 msgstr ""
 
-#: functions.php:471
+#: functions.php:489
 msgid "Main header with text."
 msgstr ""
 
-#: functions.php:472
+#: functions.php:490
 msgid "Grid of activities or news."
 msgstr ""
 
-#: functions.php:473
+#: functions.php:491
 msgid "Animated stats bar."
 msgstr ""
 
-#: functions.php:474
+#: functions.php:492
 msgid "Built-in registration form."
 msgstr ""
 
-#: functions.php:547
+#: functions.php:565
 msgid "Switch to dark mode"
 msgstr ""
 
-#: functions.php:548
+#: functions.php:566
 msgid "Switch to light mode"
 msgstr ""
 
-#: functions.php:674
+#: functions.php:629
+msgid "More information"
+msgstr ""
+
+#: functions.php:722
 msgid "A non-profit association dedicated to environmental education and citizen participation."
 msgstr ""
 
-#: functions.php:675
+#: functions.php:723
 msgid "Want to be part of the change?"
 msgstr ""
 
-#: functions.php:676
+#: functions.php:724
 msgid "Join as a member, volunteer, or just come and meet us. Every action counts."
 msgstr ""
 
-#: functions.php:680
+#: functions.php:728
 msgid "Latest posts"
 msgstr ""
 
-#: functions.php:681
+#: functions.php:729
 msgid "Write to us"
 msgstr ""
 
-#: functions.php:682
+#: functions.php:730
 msgid "Explore"
 msgstr ""
 
-#: functions.php:683
+#: functions.php:731
 msgid "Get involved"
 msgstr ""
 
-#: functions.php:684
+#: functions.php:732
 msgid "News"
 msgstr ""
 
-#: functions.php:685
+#: functions.php:733
 msgid "Community"
 msgstr ""
 
-#: functions.php:788
+#: functions.php:846
 msgid "Switch color mode"
 msgstr ""
 
-#: functions.php:809
+#: functions.php:867
 msgid "Latest"
 msgstr ""
 
-#: functions.php:810
+#: functions.php:868
 msgid "What we are publishing"
 msgstr ""
 
-#: functions.php:811
+#: functions.php:869
 msgid "No posts have been published yet. When they are, they will appear here."
 msgstr ""
 
-#: functions.php:812
+#: functions.php:870
 msgid "No content has been published here yet."
 msgstr ""
 
-#: functions.php:813
+#: functions.php:871
 msgid "Error 404"
 msgstr ""
 
-#: functions.php:814
+#: functions.php:872
 msgid "This page is not here (or it wandered off)"
 msgstr ""
 
-#: functions.php:815
+#: functions.php:873
 msgid "Go to the homepage"
 msgstr ""
 
-#: functions.php:816
+#: functions.php:874
 msgid "Keep reading"
 msgstr ""
 
-#: functions.php:817
+#: functions.php:875
 msgid "Related content"
 msgstr ""
 
-#: functions.php:818
+#: functions.php:876
 msgid "Nothing was found for those terms. Try another word."
 msgstr ""
 
-#: functions.php:819
+#: functions.php:877
 msgid "Looking for something?"
 msgstr ""
 
-#: functions.php:820
+#: functions.php:878
 msgid "Resources"
 msgstr ""
 
-#: functions.php:821
+#: functions.php:879
 msgid "Library"
 msgstr ""
 
-#: functions.php:822
+#: functions.php:880
 #: inc/idioma.php:78
 msgid "Alliances"
 msgstr ""
 
-#: functions.php:823
+#: functions.php:881
 msgid "Links of interest"
 msgstr ""
 
-#: functions.php:824
+#: functions.php:882
 msgid "Links"
 msgstr ""
 
-#: functions.php:825
+#: functions.php:883
 #: inc/idioma.php:76
 msgid "Transparency"
 msgstr ""
 
-#: functions.php:826
+#: functions.php:884
 #: patterns/hero-imagen.php:46
 #: patterns/hero.php:46
 msgid "About us"
 msgstr ""
 
-#: functions.php:827
+#: functions.php:885
 #: patterns/hero-imagen.php:43
 #: patterns/hero.php:43
 msgid "View activities"
 msgstr ""
 
-#: functions.php:828
+#: functions.php:886
 msgid "Coordination"
 msgstr ""
 
-#: functions.php:829
+#: functions.php:887
 msgid "DATE"
 msgstr ""
 
-#: functions.php:830
+#: functions.php:888
 msgid "LOCATION"
 msgstr ""
 
-#: functions.php:831
+#: functions.php:889
 msgid "SPOTS"
 msgstr ""
 
-#: functions.php:832
+#: functions.php:890
 msgid "PRICE"
 msgstr ""
 
-#: functions.php:833
+#: functions.php:891
 msgid "Legal"
 msgstr ""
 
-#: functions.php:834
+#: functions.php:892
 #: inc/idioma.php:86
 msgid "Legal notice"
 msgstr ""
 
-#: functions.php:835
+#: functions.php:893
 msgid "Privacy policy"
 msgstr ""
 
-#: functions.php:836
+#: functions.php:894
 msgid "Cookie policy"
 msgstr ""
 
-#: functions.php:837
+#: functions.php:895
 msgid "CC BY-NC 4.0"
 msgstr ""
 
-#: functions.php:840
+#: functions.php:898
 msgid "The link may be misspelled or the content may have moved. Try searching for it or start here:"
 msgstr ""
 
-#: functions.php:841
+#: functions.php:899
 msgid "View more"
 msgstr ""
 
-#: functions.php:842
+#: functions.php:900
 msgid "← Previous"
 msgstr ""
 
-#: functions.php:843
+#: functions.php:901
 msgid "Next →"
 msgstr ""
 
-#: functions.php:844
+#: functions.php:902
 msgid "Type here"
 msgstr ""
 
-#: functions.php:845
+#: functions.php:903
 msgid "Activities, volunteering, environmental education and local nature, told from the inside."
 msgstr ""
 
-#: functions.php:846
+#: functions.php:904
 msgid "Search the site"
 msgstr ""
 
-#: functions.php:847
+#: functions.php:905
 msgid "Search…"
 msgstr ""
 
-#: functions.php:848
+#: functions.php:906
 msgid "Search"
 msgstr ""
 
-#: functions.php:931
+#: functions.php:1022
 msgid "Buscar en la web"
 msgstr ""
 
 #. translators: %s: lo que se ha buscado.
-#: functions.php:935
+#: functions.php:1026
 #, php-format
 msgid "Resultados para «%s»"
 msgstr ""
 
-#: functions.php:1575
+#: functions.php:1758
 msgid "Imagen de cabecera"
 msgstr ""
 
 #. translators: 1: ancho en píxeles, 2: alto en píxeles, 3: orientación.
-#: functions.php:1597
+#: functions.php:1780
 #, php-format
 msgid "%1$d×%2$d px, %3$s"
 msgstr ""
 
-#: functions.php:1600
+#: functions.php:1783
 msgid "vertical"
 msgstr ""
 
-#: functions.php:1600
+#: functions.php:1783
 msgid "apaisada"
 msgstr ""
 
-#: functions.php:1602
+#: functions.php:1785
 msgid "sin imagen destacada"
 msgstr ""
 
-#: functions.php:1606
+#: functions.php:1789
 msgid "Automático (según la orientación)"
 msgstr ""
 
-#: functions.php:1607
+#: functions.php:1790
 msgid "Entera (carteles)"
 msgstr ""
 
-#: functions.php:1608
+#: functions.php:1791
 msgid "A sangre (fotos)"
 msgstr ""
 
-#: functions.php:1610
+#: functions.php:1793
 msgid "Los carteles verticales se recortarían en la cabecera; «entera» los muestra completos, centrados y a 34 rem de ancho."
 msgstr ""
 
-#: functions.php:1699
+#: functions.php:1884
 msgid "Orange band"
 msgstr ""
 
-#: functions.php:1700
+#: functions.php:1885
 msgid "Charcoal block"
 msgstr ""
 
-#: functions.php:1701
+#: functions.php:1886
 msgid "Editorial frame"
 msgstr ""
 
-#: functions.php:1702
+#: functions.php:1887
 msgid "Ghost button"
 msgstr ""
 
-#: functions.php:1703
+#: functions.php:1888
 msgid "Featured quote"
 msgstr ""
 
-#: functions.php:1704
+#: functions.php:1889
 msgid "Heading with rule"
 msgstr ""
 
@@ -519,12 +531,12 @@ msgstr ""
 msgid "Change language"
 msgstr ""
 
-#: patterns/cards-3.php
+#: patterns/cards-3.php:18
 msgctxt "Pattern title"
 msgid "3 content cards"
 msgstr ""
 
-#: patterns/cards-3.php
+#: patterns/cards-3.php:21
 msgctxt "Pattern description"
 msgid "Grid of 3 cards with icon, title and description."
 msgstr ""
@@ -553,22 +565,26 @@ msgstr ""
 msgid "Community action"
 msgstr ""
 
-#: patterns/cards-grid.php
+#: patterns/cards-3.php:78
+msgid "Neighbourhood volunteering, community activities and collaboration networks with other associations."
+msgstr ""
+
+#: patterns/cards-grid.php:18
 msgctxt "Pattern title"
 msgid "Cards grid (3 columns)"
 msgstr ""
 
-#: patterns/cards-grid.php
+#: patterns/cards-grid.php:21
 msgctxt "Pattern description"
 msgid "Grid of 3 cards with image, label, title, description and button."
 msgstr ""
 
-#: patterns/contact-banner.php
+#: patterns/contact-banner.php:18
 msgctxt "Pattern title"
 msgid "Contact banner"
 msgstr ""
 
-#: patterns/contact-banner.php
+#: patterns/contact-banner.php:21
 msgctxt "Pattern description"
 msgid "Contact banner with organisation details and buttons."
 msgstr ""
@@ -581,42 +597,42 @@ msgstr ""
 msgid "Have questions or want to get involved? Write to us or follow us on social media."
 msgstr ""
 
-#: patterns/cta-centered.php
+#: patterns/cta-centered.php:18
 msgctxt "Pattern title"
 msgid "Centered call to action"
 msgstr ""
 
-#: patterns/cta-centered.php
+#: patterns/cta-centered.php:21
 msgctxt "Pattern description"
 msgid "Centered CTA with a dark gradient background, heading and two buttons."
 msgstr ""
 
-#: patterns/cta.php
+#: patterns/cta.php:18
 msgctxt "Pattern title"
 msgid "Call to action"
 msgstr ""
 
-#: patterns/cta.php
+#: patterns/cta.php:21
 msgctxt "Pattern description"
 msgid "CTA section with title, subtitle and buttons on a dark background."
 msgstr ""
 
-#: patterns/hero-gradient.php
+#: patterns/hero-gradient.php:18
 msgctxt "Pattern title"
 msgid "Hero with gradient"
 msgstr ""
 
-#: patterns/hero-gradient.php
+#: patterns/hero-gradient.php:21
 msgctxt "Pattern description"
 msgid "Hero section with featured image, sunset gradient overlay, title and CTA buttons."
 msgstr ""
 
-#: patterns/hero-imagen.php
+#: patterns/hero-imagen.php:18
 msgctxt "Pattern title"
 msgid "Hero with image"
 msgstr ""
 
-#: patterns/hero-imagen.php
+#: patterns/hero-imagen.php:21
 msgctxt "Pattern description"
 msgid "Hero with customisable background image, gradient overlay, title and CTA buttons."
 msgstr ""
@@ -629,12 +645,12 @@ msgstr ""
 msgid "Your description here."
 msgstr ""
 
-#: patterns/hero.php
+#: patterns/hero.php:18
 msgctxt "Pattern title"
 msgid "Main hero"
 msgstr ""
 
-#: patterns/hero.php
+#: patterns/hero.php:21
 msgctxt "Pattern description"
 msgid "Front-page hero section with featured image, gradient, title and CTA buttons."
 msgstr ""
@@ -647,12 +663,12 @@ msgstr ""
 msgid "A socio-environmental association. Education, conservation and community action."
 msgstr ""
 
-#: patterns/inscripcion-actividad.php
+#: patterns/inscripcion-actividad.php:18
 msgctxt "Pattern title"
 msgid "Activity registration section"
 msgstr ""
 
-#: patterns/inscripcion-actividad.php
+#: patterns/inscripcion-actividad.php:21
 msgctxt "Pattern description"
 msgid "Section with a registration form (uses the dynamic shortcode to detect the current activity)."
 msgstr ""
@@ -665,71 +681,76 @@ msgstr ""
 msgid "Fill in the form to sign up for this activity. If you are a member, the discount is applied automatically."
 msgstr ""
 
-#: patterns/inscripcion-actividad.php:42
-msgid "📅 Date:"
+#: patterns/inscripcion-actividad.php:47
+msgid "Date:"
 msgstr ""
 
-#: patterns/inscripcion-actividad.php:43
+#: patterns/inscripcion-actividad.php:48
 msgid "📍 Location:"
 msgstr ""
 
-#: patterns/inscripcion-actividad.php:44
-msgid "👥 Spots:"
+#: patterns/inscripcion-actividad.php:49
+msgid "Spots:"
 msgstr ""
 
 #. translators: 1: plazas disponibles, 2: plazas totales.
-#: patterns/inscripcion-actividad.php:44
+#: patterns/inscripcion-actividad.php:49
 #, php-format
 msgid "%1$s available out of %2$s"
 msgstr ""
 
-#. translators: 1: plazas disponibles, 2: plazas totales.
-#: patterns/inscripcion-actividad.php:45
-msgid "💰 Price:"
+#: patterns/inscripcion-actividad.php:50
+msgid "Price:"
 msgstr ""
 
 #. translators: 1: precio general, 2: precio para socios.
-#: patterns/inscripcion-actividad.php:45
+#: patterns/inscripcion-actividad.php:50
 #, php-format
 msgid "%1$s€ (member: %2$s€)"
 msgstr ""
 
-#: patterns/inscripcion-actividad.php:57
+#: patterns/inscripcion-actividad.php:62
 msgid "Registration"
 msgstr ""
 
-#: patterns/inscripcion-anuncio.php
+#: patterns/inscripcion-anuncio.php:18
 msgctxt "Pattern title"
 msgid "Inscripción para el anuncio"
 msgstr ""
 
-#: patterns/inscripcion-anuncio.php
+#: patterns/inscripcion-anuncio.php:21
 msgctxt "Pattern description"
 msgid "Sección con el formulario de inscripción de UNA actividad, para la entrada de anuncio. Se le indica la actividad en el bloque y pinta su formulario; si no se le indica ninguna, avisa en vez de dejar el hueco en blanco."
 msgstr ""
 
 #: patterns/inscripcion-anuncio.php:30
+msgid "Sign up for this activity"
+msgstr ""
+
 #: patterns/inscripcion-anuncio.php:34
-#: patterns/pricing-grid.php
+msgid "Choose the activity in the block below: as soon as you pick it, its form appears right here. If you are a member, the discount is applied automatically."
+msgstr ""
+
+#: patterns/pricing-grid.php:18
 msgctxt "Pattern title"
 msgid "Pricing grid (memberships)"
 msgstr ""
 
-#: patterns/pricing-grid.php
+#: patterns/pricing-grid.php:21
 msgctxt "Pattern description"
 msgid "Three membership plans in a grid with the middle plan highlighted."
 msgstr ""
 
-#: patterns/pricing-grid.php:73
+#: patterns/pricing-grid.php:82
 msgid "Popular"
 msgstr ""
 
-#: patterns/proximas-actividades.php
+#: patterns/proximas-actividades.php:18
 msgctxt "Pattern title"
 msgid "Upcoming activities"
 msgstr ""
 
-#: patterns/proximas-actividades.php
+#: patterns/proximas-actividades.php:21
 msgctxt "Pattern description"
 msgid "Grid of upcoming activities from the activity CPT with metadata."
 msgstr ""
@@ -742,6 +763,10 @@ msgstr ""
 msgid "Workshops, volunteering and outings to connect with nature."
 msgstr ""
 
+#: patterns/proximas-actividades.php:74
+msgid "spots"
+msgstr ""
+
 #: patterns/proximas-actividades.php:92
 msgid "No activities are scheduled right now. Check back soon!"
 msgstr ""
@@ -750,42 +775,42 @@ msgstr ""
 msgid "View all activities"
 msgstr ""
 
-#: patterns/section-violeta.php
+#: patterns/section-violeta.php:18
 msgctxt "Pattern title"
 msgid "Dark violet section"
 msgstr ""
 
-#: patterns/section-violeta.php
+#: patterns/section-violeta.php:21
 msgctxt "Pattern description"
 msgid "Full-width section with a dark violet background and white text."
 msgstr ""
 
-#: patterns/stats-bar.php
+#: patterns/stats-bar.php:18
 msgctxt "Pattern title"
 msgid "Stats bar"
 msgstr ""
 
-#: patterns/stats-bar.php
+#: patterns/stats-bar.php:21
 msgctxt "Pattern description"
 msgid "Bar of 4 stats with a dark gradient background and values in yellow."
 msgstr ""
 
-#: patterns/stats.php
+#: patterns/stats.php:18
 msgctxt "Pattern title"
 msgid "Community figures (dynamic)"
 msgstr ""
 
-#: patterns/stats.php
+#: patterns/stats.php:21
 msgctxt "Pattern description"
 msgid "Strip with REAL figures from the installation (no fixed values). Each figure can be overridden with the convoca_site_stats filter; those without data are omitted."
 msgstr ""
 
-#: patterns/transparencia-table.php
+#: patterns/transparencia-table.php:18
 msgctxt "Pattern title"
 msgid "Transparency table"
 msgstr ""
 
-#: patterns/transparencia-table.php
+#: patterns/transparencia-table.php:21
 msgctxt "Pattern description"
 msgid "Styled table for transparency data (income, expenses, balance)."
 msgstr ""
@@ -1138,31 +1163,4 @@ msgstr ""
 #: theme.json
 msgctxt "Custom template name"
 msgid "Full Width Page"
-msgstr ""
-
-#: patterns/inscripcion-anuncio.php
-msgid "Sign up for this activity"
-msgstr ""
-
-#: patterns/inscripcion-anuncio.php
-msgid ""
-"Choose the activity in the block below: as soon as you pick it, its form "
-"appears right here. If you are a member, the discount is applied "
-"automatically."
-msgstr ""
-
-#: patterns/proximas-actividades.php
-msgid "spots"
-msgstr ""
-
-#: patterns/inscripcion-actividad.php
-msgid "Date:"
-msgstr ""
-
-#: patterns/inscripcion-actividad.php
-msgid "Spots:"
-msgstr ""
-
-#: patterns/inscripcion-actividad.php
-msgid "Price:"
 msgstr ""
