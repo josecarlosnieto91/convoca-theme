@@ -1,3 +1,13 @@
+## [2.9.60] — 2026-12-11
+
+### Corregido
+
+- **El skin conversacional moderno de Fluent Forms también se lee en modo oscuro** (theme#55). No usa las
+  clases de `.ff_conversational_form` sino `.vff-animate.q-form` y `.ff_conv_*`, así que las reglas de
+  `#54` no lo tocaban: mantenía su `answer_color` azul (`rgb(4,69,175)`) sobre el fondo oscuro del tema,
+  **1,87:1** medido en `/contacto/`. Ahora contenedor, preguntas, respuestas, campos, placeholders,
+  opciones y botones toman la paleta nocturna; en claro no cambia nada.
+
 ## [2.9.59] — 2026-12-11
 
 ### Corregido

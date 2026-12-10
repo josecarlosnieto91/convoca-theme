@@ -43,6 +43,36 @@ final class FluentFormsModoOscuroTest extends TestCase {
 	}
 
 	/**
+	 * El skin conversacional MODERNO (`.vff-animate.q-form` + `.ff_conv_*`) también.
+	 *
+	 * Es otra familia de clases: sus reglas de `#54` no lo tocaban y el texto se quedaba con el
+	 * `answer_color` azul del diseño sobre el fondo oscuro del tema (theme#55).
+	 */
+	public function test_el_skin_conversacional_moderno_tambien(): void {
+		$css = $this->css();
+
+		foreach ( array( '.vff-animate.q-form', '.ff_conv_content', '.ff_conv_question', '.ff_conv_answer', '.ff_conv_next' ) as $selector ) {
+			$this->assertMatchesRegularExpression(
+				'/\.dark-mode [^{]*' . preg_quote( $selector, '/' ) . '/',
+				$css,
+				"falta la variante oscura de {$selector}"
+			);
+		}
+
+		// Los campos y las preguntas toman el texto del tema, no el color en línea del diseño.
+		$this->assertMatchesRegularExpression(
+			'/\.dark-mode \.vff-animate\.q-form input[^{]*\{[^}]*color: var\(--dark-text\)/s',
+			$css,
+			'los campos del skin conversacional no fuerzan el texto del tema'
+		);
+		$this->assertMatchesRegularExpression(
+			'/\.dark-mode \.vff-animate\.q-form \.ff_conv_question[^{]*\{[^}]*color: var\(--dark-text\)/s',
+			$css,
+			'las preguntas del skin conversacional no fuerzan el texto del tema'
+		);
+	}
+
+	/**
 	 * Y la variante embebida clásica del plugin.
 	 */
 	public function test_la_variante_embebida_tambien(): void {

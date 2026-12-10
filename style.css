@@ -4,7 +4,7 @@ Theme URI:   https://getconvoca.app
 Author:      Jose Carlos Nieto Ramos
 Author URI:  https://josecarlosnietoramos.com
 Description: FSE (Full Site Editing) theme, block-based, WCAG 2.1 AA, responsive.
-Version: 2.9.59
+Version: 2.9.60
 Requires at least: 6.6
 Tested up to: 7.1.4
 Requires PHP: 8.1
@@ -4720,6 +4720,81 @@ body .convoca-topnav ul {
     background: var(--convoca-ambar, #FFAB00) !important;
     color: #1A0B16 !important;
     border-color: transparent !important;
+}
+
+/* Skin conversacional MODERNO (`.vff-animate.q-form` + `.ff_conv_*`): no usa las clases de
+   `.ff_conversational_form`, así que se quedaba con su paleta propia —texto `answer_color` azul
+   (rgb(4,69,175)) sobre el fondo oscuro del tema, 1,87:1 (theme#55). Aquí se fuerza la del tema. */
+.dark-mode .vff-animate.q-form,
+.dark-mode .vff-animate.q-form .ff_conv_content,
+.dark-mode .vff-animate.q-form .ff_conv_footer,
+.dark-mode .vff-animate.q-form .ff_conv_step {
+    background: var(--dark-surface) !important;
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .vff-animate.q-form .ff_conv_content,
+.dark-mode .vff-animate.q-form .ff_conv_question {
+    color: var(--dark-text) !important;
+}
+
+/* Preguntas, respuestas ya dadas y textos: el color en línea del diseño no manda aquí. */
+.dark-mode .vff-animate.q-form .ff_conv_question_text,
+.dark-mode .vff-animate.q-form .ff_conv_answer,
+.dark-mode .vff-animate.q-form .ff_conv_help,
+.dark-mode .vff-animate.q-form .ff_conv_description,
+.dark-mode .vff-animate.q-form .ff_conv_label,
+.dark-mode .vff-animate.q-form .f-answer,
+.dark-mode .vff-animate.q-form p,
+.dark-mode .vff-animate.q-form span,
+.dark-mode .vff-animate.q-form label {
+    color: var(--dark-text) !important;
+}
+
+/* Campos: fondo elevado del tema, texto claro y borde propio. */
+.dark-mode .vff-animate.q-form input,
+.dark-mode .vff-animate.q-form input[type="text"],
+.dark-mode .vff-animate.q-form input[type="email"],
+.dark-mode .vff-animate.q-form input[type="tel"],
+.dark-mode .vff-animate.q-form input[type="number"],
+.dark-mode .vff-animate.q-form textarea,
+.dark-mode .vff-animate.q-form select,
+.dark-mode .vff-animate.q-form .ff_conv_input,
+.dark-mode .vff-animate.q-form .f-input,
+.dark-mode .vff-animate.q-form .f-answer-input {
+    background: var(--dark-elevated) !important;
+    color: var(--dark-text) !important;
+    border-color: rgba(244, 246, 248, 0.22) !important;
+    box-shadow: none !important;
+}
+
+/* El placeholder no puede quedarse con el azul del diseño. */
+.dark-mode .vff-animate.q-form input::placeholder,
+.dark-mode .vff-animate.q-form textarea::placeholder {
+    color: rgba(244, 246, 248, 0.72) !important;
+}
+
+/* Opciones de respuesta (radio/tarjetas) y botones del chat. */
+.dark-mode .vff-animate.q-form .ff_conv_option,
+.dark-mode .vff-animate.q-form .ff_conv_choice,
+.dark-mode .vff-animate.q-form .f-option {
+    background: var(--dark-elevated) !important;
+    color: var(--dark-text) !important;
+    border-color: rgba(244, 246, 248, 0.22) !important;
+}
+
+.dark-mode .vff-animate.q-form .ff_conv_next,
+.dark-mode .vff-animate.q-form .ff_conv_prev,
+.dark-mode .vff-animate.q-form button {
+    background: var(--convoca-ambar, #FFAB00) !important;
+    color: #1A0B16 !important;
+    border-color: transparent !important;
+}
+
+/* La barra de progreso del skin. */
+.dark-mode .vff-animate.q-form .ff_conv_progress,
+.dark-mode .vff-animate.q-form .ff_conv_progress_bar {
+    background: rgba(244, 246, 248, 0.16) !important;
 }
 
 /* Variante embebida clásica del plugin */
