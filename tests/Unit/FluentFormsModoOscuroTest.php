@@ -56,7 +56,7 @@ final class FluentFormsModoOscuroTest extends TestCase {
 	 * Todo cuelga de `.dark-mode`: en claro no cambia nada.
 	 */
 	public function test_en_claro_no_cambia_nada(): void {
-		$css = $this->css();
+		$css    = $this->css();
 		$bloque = substr( $css, (int) strpos( $css, 'FLUENT FORMS EN MODO OSCURO' ) );
 
 		$this->assertNotSame( '', $bloque );
