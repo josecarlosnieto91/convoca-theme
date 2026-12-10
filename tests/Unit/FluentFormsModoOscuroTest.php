@@ -51,7 +51,7 @@ final class FluentFormsModoOscuroTest extends TestCase {
 	public function test_el_skin_conversacional_moderno_tambien(): void {
 		$css = $this->css();
 
-		foreach ( array( '.vff-animate.q-form', '.ff_conv_content', '.ff_conv_question', '.ff_conv_answer', '.ff_conv_next' ) as $selector ) {
+		foreach ( array( '.vff-animate.q-form', '.ff_conv_content', '.ff_conv_question', '.ff_conv_answer', '.ff_conv_next', '.ff_conv_app' ) as $selector ) {
 			$this->assertMatchesRegularExpression(
 				'/\.dark-mode [^{]*' . preg_quote( $selector, '/' ) . '/',
 				$css,

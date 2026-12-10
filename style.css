@@ -4,7 +4,7 @@ Theme URI:   https://getconvoca.app
 Author:      Jose Carlos Nieto Ramos
 Author URI:  https://josecarlosnietoramos.com
 Description: FSE (Full Site Editing) theme, block-based, WCAG 2.1 AA, responsive.
-Version: 2.9.60
+Version: 2.9.61
 Requires at least: 6.6
 Tested up to: 7.1.4
 Requires PHP: 8.1
@@ -4725,6 +4725,15 @@ body .convoca-topnav ul {
 /* Skin conversacional MODERNO (`.vff-animate.q-form` + `.ff_conv_*`): no usa las clases de
    `.ff_conversational_form`, así que se quedaba con su paleta propia —texto `answer_color` azul
    (rgb(4,69,175)) sobre el fondo oscuro del tema, 1,87:1 (theme#55). Aquí se fuerza la del tema. */
+/* El contenedor EXTERNO (`.ff_conv_app`) pinta blanco y hereda el texto claro: medido en
+   /contacto/ daba 1,08:1 aunque el formulario de dentro ya estuviera oscuro. */
+.dark-mode .ff_conv_app,
+.dark-mode .ffc_conv_form,
+.dark-mode .frm-fluent-form.ff_conv_app {
+    background: transparent !important;
+    color: var(--dark-text) !important;
+}
+
 .dark-mode .vff-animate.q-form,
 .dark-mode .vff-animate.q-form .ff_conv_content,
 .dark-mode .vff-animate.q-form .ff_conv_footer,

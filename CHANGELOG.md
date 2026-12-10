@@ -1,3 +1,11 @@
+## [2.9.61] — 2026-12-11
+
+### Corregido
+
+- **El contenedor externo del formulario conversacional** (`.ff_conv_app`, `.ffc_conv_form`) seguía pintando
+  blanco con el texto claro heredado: 1,08:1 medido en `/contacto/` aunque las tarjetas de dentro ya fueran
+  oscuras. Ahora es transparente y toma el texto del tema.
+
 ## [2.9.60] — 2026-12-11
 
 ### Corregido
