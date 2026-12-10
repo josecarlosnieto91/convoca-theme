@@ -1,3 +1,19 @@
+## [2.9.59] — 2026-12-11
+
+### Corregido
+
+- **Los formularios de Fluent Forms se leen en modo oscuro** (theme#54). El formulario conversacional
+  mantiene su paleta clara por defecto: en `/contacto/` y `/buzon-de-sugerencias/` era un bloque blanco
+  con texto azul dentro de la página oscura. Se añaden reglas bajo `.dark-mode` para los contenedores
+  del conversacional (`.ff_conversational_form`, `.f-content`, `.f-tagline`, `.f-answer`, barra
+  inferior), sus textos, el campo de entrada y los botones (ámbar del tema sobre texto oscuro), más la
+  variante embebida `.fluentform`. En claro no se aplica ninguna.
+
+### Pruebas
+
+- `FluentFormsModoOscuroTest`: contenedores del conversacional, variante embebida y que en claro no hay
+  reglas sueltas.
+
 ## [2.9.58] — 2026-12-07
 
 ### Traducciones

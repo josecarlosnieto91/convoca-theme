@@ -4,7 +4,7 @@ Theme URI:   https://getconvoca.app
 Author:      Jose Carlos Nieto Ramos
 Author URI:  https://josecarlosnietoramos.com
 Description: FSE (Full Site Editing) theme, block-based, WCAG 2.1 AA, responsive.
-Version: 2.9.58
+Version: 2.9.59
 Requires at least: 6.6
 Tested up to: 7.1.4
 Requires PHP: 8.1
@@ -4665,4 +4665,85 @@ body .convoca-topnav ul {
 .dark-mode .convoca-buscador-cabecera__cerrar {
 	color: var(--dark-text);
 	border-color: rgba(255, 255, 255, 0.18);
+}
+
+/* ── FLUENT FORMS EN MODO OSCURO (theme#54) ──────────────────────────────────
+   El formulario conversacional de Fluent Forms mantiene su paleta clara por defecto: en `.dark-mode`
+   era un bloque blanco de lado a lado con texto azul dentro de una página oscura. Estas reglas usan
+   la paleta nocturna del tema; en claro no se aplican. */
+.dark-mode .ff_conversational_form,
+.dark-mode .ff_conversational_form .f-content,
+.dark-mode .ff_conversational_form .f-tagline,
+.dark-mode .ff_conversational_form .f-question,
+.dark-mode .ff_conversational_form .f-answer,
+.dark-mode .ff_conversational_form .f-answer-input,
+.dark-mode .ff_conversational_form .f-question-wrap,
+.dark-mode .ff_conversational_form .f-progress,
+.dark-mode .ff_conversational_form .f-footer,
+.dark-mode .ff_conversational_form .f-powered-by {
+    background: var(--dark-surface) !important;
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .ff_conversational_form .f-content,
+.dark-mode .ff_conversational_form .f-question-wrap {
+    background: var(--dark-bg) !important;
+}
+
+.dark-mode .ff_conversational_form b,
+.dark-mode .ff_conversational_form span,
+.dark-mode .ff_conversational_form p,
+.dark-mode .ff_conversational_form label,
+.dark-mode .ff_conversational_form .f-answer * {
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .ff_conversational_form .f-answer {
+    background: var(--dark-elevated) !important;
+    box-shadow: inset 0 0 0 1px rgba(244, 246, 248, 0.18) !important;
+}
+
+/* Teclado y botones del chat */
+.dark-mode .ff_conversational_form .f-input,
+.dark-mode .ff_conversational_form textarea,
+.dark-mode .ff_conversational_form input[type="text"],
+.dark-mode .ff_conversational_form input[type="email"] {
+    background: var(--dark-elevated) !important;
+    color: var(--dark-text) !important;
+    box-shadow: inset 0 0 0 1px rgba(244, 246, 248, 0.2) !important;
+}
+
+.dark-mode .ff_conversational_form button,
+.dark-mode .ff_conversational_form .f-btn,
+.dark-mode .ff_conversational_form .f-next,
+.dark-mode .ff_conversational_form .f-submit {
+    background: var(--convoca-ambar, #FFAB00) !important;
+    color: #1A0B16 !important;
+    border-color: transparent !important;
+}
+
+/* Variante embebida clásica del plugin */
+.dark-mode .fluentform,
+.dark-mode .fluentform .ff-el-group,
+.dark-mode .fluentform .ff-el-input--content {
+    background: transparent !important;
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .fluentform .ff-el-form-control,
+.dark-mode .fluentform .ff-el-form-control:focus {
+    background: rgba(42, 29, 36, 0.55) !important;
+    color: var(--dark-text) !important;
+    box-shadow: inset 0 0 0 1px var(--dark-border) !important;
+}
+
+.dark-mode .fluentform label,
+.dark-mode .fluentform .ff-el-form-check-label,
+.dark-mode .fluentform .ff-el-help-message {
+    color: var(--dark-text) !important;
+}
+
+.dark-mode .fluentform .ff-btn-submit {
+    background: var(--convoca-ambar, #FFAB00) !important;
+    color: #1A0B16 !important;
 }
