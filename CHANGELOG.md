@@ -1,3 +1,22 @@
+## [2.9.62] — 2026-12-11
+
+### Corregido
+
+- **El catálogo de traducción va con la versión del tema.** El `.pot` se quedó en la cabecera 2.9.59 mientras
+  `style.css` ya iba por 2.9.61, así que el vigilante diario de higiene lo marcaba como desfasado. Regenerado
+  con el dominio real (`convoca`): **256 msgid**, los mismos que antes —solo cambia la cabecera—, y
+  `es_ES.po` sigue compilando limpio.
+
+## [2.9.61] — 2026-12-11
+
+### Corregido
+
+- **El contenedor del formulario conversacional seguía blanco en modo oscuro** (theme#55). La 2.9.60 pintó
+  campos, preguntas y botones, pero el contenedor externo `.ff_conv_app` conservaba el blanco por defecto y
+  dejaba el contraste en **1,08:1**: peor que el 1,87:1 de partida. Ahora entra en la paleta nocturna y el
+  formulario de `/contacto/` mide **17,57:1** en el contenedor y **15,58:1** en los campos, con el modo claro
+  intacto (`rgb(22,24,27)`).
+
 ## [2.9.61] — 2026-12-11
 
 ### Corregido
