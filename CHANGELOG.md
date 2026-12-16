@@ -1,3 +1,15 @@
+## [2.9.63] — 2026-12-17
+
+### Corregido
+
+- **El `main` de las plantillas a sangre en escritorio** (theme#56). A 1440 el `main` iba de
+  borde a borde (1425 px, sin padding) y las secciones de 85rem quedaban a 40 px del borde.
+  Ahora el `main` comparte eje con la cabecera: `min(100% - 2*gutter, 85rem)` centrado (1360 px
+  de 1440, `left` 40) y los contenedores propios (`.convoca-wrap`, `.convoca-contenido`,
+  `.convoca-single__cuerpo`, `.convoca-single__imagen`) dejan de sumar un segundo gutter.
+  Las plantillas con bloque `alignfull` (portadas con hero a sangre) quedan fuera. En 390 se
+  mantiene el padding de 16 px y no hay scroll horizontal (`scrollWidth = innerWidth = 390`).
+
 ## [2.9.62] — 2026-12-11
 
 ### Corregido

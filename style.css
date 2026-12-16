@@ -4,7 +4,7 @@ Theme URI:   https://getconvoca.app
 Author:      Jose Carlos Nieto Ramos
 Author URI:  https://josecarlosnietoramos.com
 Description: FSE (Full Site Editing) theme, block-based, WCAG 2.1 AA, responsive.
-Version: 2.9.62
+Version: 2.9.63
 Requires at least: 6.6
 Tested up to: 7.1.4
 Requires PHP: 8.1
@@ -1839,6 +1839,41 @@ body { transition: background-color 0.6s ease, color 0.6s ease; }
 .convoca-contenido {
 	width: min(100% - (2 * var(--convoca-gutter)), var(--convoca-contenido));
 	margin-inline: auto;
+}
+
+/* El main de las plantillas comparte eje con la cabecera: ancho máximo de 85rem y el
+   gutter del tema a cada lado. Las plantillas que llevan un bloque alignfull (portadas
+   con hero a sangre) quedan fuera para no recortar el fondo. */
+.wp-site-blocks > main:not(:has(.alignfull)) {
+	width: min(100% - (2 * var(--convoca-gutter)), var(--convoca-ancho));
+	margin-inline: auto;
+	padding-inline: 0;
+}
+
+/* En móvil el padding raíz de WordPress ya deja 16 px por lado: el main ocupa todo y no
+   se le suma el gutter del tema (daría doble margen). */
+@media (max-width: 781px) {
+	.wp-site-blocks > main:not(:has(.alignfull)) {
+		width: 100%;
+	}
+}
+
+/* Dentro de un main ya encajado, los contenedores propios del tema no vuelven a aplicar
+   el gutter (si no, el contenido se mete dos veces hacia dentro). */
+.wp-site-blocks > main:not(:has(.alignfull)) .convoca-wrap {
+	width: 100%;
+}
+
+.wp-site-blocks > main:not(:has(.alignfull)) .convoca-contenido {
+	width: min(100%, var(--convoca-contenido));
+}
+
+.wp-site-blocks > main:not(:has(.alignfull)) :is(.convoca-single__imagen, .convoca-cuerpo-ancho) {
+	width: 100%;
+}
+
+.wp-site-blocks > main:not(:has(.alignfull)) .convoca-single__cuerpo {
+	width: min(100%, var(--convoca-contenido));
 }
 
 .convoca-seccion {
