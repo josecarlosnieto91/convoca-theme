@@ -66,8 +66,6 @@ jobs:
         env:
           MYSQL_ROOT_PASSWORD: root
           MYSQL_DATABASE: wordpress
-        ports:
-          - 3306:3306
         options: >-
           --health-cmd="mysqladmin ping --silent"
           --health-interval=10s
@@ -94,7 +92,7 @@ jobs:
           mkdir -p wp-test
           wp core download --path=wp-test --allow-root
           wp config create --path=wp-test --dbname=wordpress --dbuser=root \
-            --dbpass=root --dbhost=127.0.0.1 --allow-root
+            --dbpass=root --dbhost=mysql --allow-root
           wp core install --path=wp-test --url=http://localhost:8080 \
             --title="Theme Check" --admin_user=admin --admin_password=admin \
             --admin_email=admin@example.com --skip-email --allow-root
