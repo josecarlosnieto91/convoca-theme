@@ -106,6 +106,16 @@ final class EsquemaDeEventoTest extends TestCase {
 	}
 
 	/**
+	 * Una fecha que no existe en el calendario tampoco se normaliza.
+	 */
+	public function test_una_fecha_imposible_se_descarta(): void {
+		$this->assertNull( convoca_theme_iso_datetime( '2026-02-31T10:00' ), 'El 31 de febrero no existe' );
+		$this->assertNull( convoca_theme_iso_datetime( '2026-04-31T10:00' ), 'El 31 de abril no existe' );
+		$this->assertNull( convoca_theme_iso_datetime( '2026-13-01T10:00' ), 'El mes 13 no existe' );
+		$this->assertNull( convoca_theme_iso_datetime( '2026-02-29T10:00' ), '2026 no es bisiesto' );
+	}
+
+	/**
 	 * Fuera de la entrada no se pinta schema, y una entrada que no es evento tampoco.
 	 *
 	 * Son las dos guardas del tema:

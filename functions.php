@@ -1236,12 +1236,27 @@ function convoca_theme_iso_datetime( string $valor ): ?string {
 
 	foreach ( array( 'Y-m-d\TH:i', 'Y-m-d H:i', 'Y-m-d\TH:i:s', 'Y-m-d H:i:s' ) as $formato ) {
 		$fecha = \DateTimeImmutable::createFromFormat( $formato, $valor, $zona );
-		if ( false !== $fecha ) {
-			break;
+		if ( false === $fecha ) {
+			continue;
 		}
+
+		// `createFromFormat()` normaliza una fecha imposible (31 de febrero → 3 de marzo) y lo
+		// avisa con un warning: si hay avisos o errores, el valor no es una fecha válida.
+		$errores = \DateTimeImmutable::getLastErrors();
+		if ( is_array( $errores ) && ( $errores['warning_count'] > 0 || $errores['error_count'] > 0 ) ) {
+			return null;
+		}
+
+		break;
 	}
 
 	if ( false === $fecha ) {
+		// Si venía con forma de fecha ISO, no se le da otra oportunidad a `strtotime()`, que
+		// también normalizaría un 31 de febrero en vez de rechazarlo.
+		if ( 1 === preg_match( '/^\d{4}-\d{1,2}-\d{1,2}/', $valor ) ) {
+			return null;
+		}
+
 		$sello = strtotime( $valor );
 		if ( false === $sello ) {
 			return null;
