@@ -1039,7 +1039,7 @@ add_filter( 'wp_nav_menu_items', 'convoca_theme_language_switcher', 20, 2 );
 
 add_filter( 'render_block', 'convoca_theme_lang_switcher_block', 20, 2 );
 
-add_action( 'wp_head', 'convoca_theme_lang_switcher_styles', 99 );
+add_action( 'wp_enqueue_scripts', 'convoca_theme_lang_switcher_styles' );
 
 /**
  * Excluir páginas de traducción EN (slugs terminados en -2) del bloque

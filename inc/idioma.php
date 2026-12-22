@@ -139,8 +139,10 @@ function convoca_theme_lang_languages(): array {
 				);
 			}
 		}
-	} elseif ( function_exists( 'pll_the_languages' ) ) {
-		// Polylang fallback.
+	}
+
+	if ( empty( $languages ) && function_exists( 'pll_the_languages' ) ) {
+		// Polylang: también cuando WPML existe pero no devuelve idiomas.
 		$pll = pll_the_languages(
 			array(
 				'raw'          => 1,
@@ -267,14 +269,14 @@ function convoca_theme_lang_switcher_styles(): void {
 	// idioma —que son todas las de un sitio sin WPML—, y sin poder cachearse.
 	//
 	// Ahora son ficheros que el navegador guarda, y solo se encolan si hay más de un idioma, que es
-	// cuando el selector puede aparecer.
-	if ( ! function_exists( 'icl_get_languages' ) ) {
+	// cuando el selector puede aparecer. Vale para WPML y para Polylang, igual que el selector.
+	if ( ! function_exists( 'icl_get_languages' ) && ! function_exists( 'pll_the_languages' ) ) {
 		return;
 	}
 
-	$idiomas = icl_get_languages( 'skip_missing=0' );
+	$idiomas = convoca_theme_lang_languages();
 
-	if ( ! is_array( $idiomas ) || count( $idiomas ) < 2 ) {
+	if ( count( $idiomas ) < 2 ) {
 		return;
 	}
 
