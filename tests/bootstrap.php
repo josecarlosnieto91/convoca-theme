@@ -269,6 +269,12 @@ if ( ! function_exists( 'icl_get_languages' ) ) {
 				'active'        => false,
 			),
 		); } }
+if ( ! function_exists( 'pll_the_languages' ) ) {
+	function pll_the_languages( $args = array() ) {
+		// Polylang solo: el stub de WPML se vacía con `convoca_test_idiomas` para simular
+		// una instalación sin WPML, y aquí se declaran los idiomas de Polylang.
+		unset( $args );
+		return (array) ( $GLOBALS['convoca_test_pll_idiomas'] ?? array() ); } }
 if ( ! function_exists( 'get_page_by_path' ) ) {
 	function get_page_by_path( $p ) {
 		return null; } }

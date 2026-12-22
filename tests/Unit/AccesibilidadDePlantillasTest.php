@@ -78,6 +78,32 @@ final class AccesibilidadDePlantillasTest extends TestCase {
 	}
 
 	/**
+	 * El enlace de salto del core apunta a `#wp--skip-link--target` en todas las plantillas.
+	 */
+	public function test_todas_las_plantillas_tienen_el_ancla_del_enlace_de_salto(): void {
+		foreach ( $this->plantillas() as $nombre => $html ) {
+			$this->assertMatchesRegularExpression(
+				'/<main\b[^>]*\bid="wp--skip-link--target"/',
+				$html,
+				"«{$nombre}» no tiene el id que espera el enlace «Saltar al contenido»"
+			);
+
+			$tiene_comentario = false;
+			foreach ( explode( "\n", $html ) as $linea ) {
+				if ( false !== strpos( $linea, '<!-- wp:group' ) && false !== strpos( $linea, '"tagName":"main"' ) ) {
+					$tiene_comentario = true;
+					$this->assertStringContainsString(
+						'"anchor":"wp--skip-link--target"',
+						$linea,
+						"«{$nombre}»: el bloque del main necesita el anchor para que el editor lo conserve"
+					);
+				}
+			}
+			$this->assertTrue( $tiene_comentario, "«{$nombre}»: no se ha encontrado el bloque del main" );
+		}
+	}
+
+	/**
 	 * Las dos navegaciones del header tienen nombre accesible y distinto.
 	 */
 	public function test_las_dos_navegaciones_tienen_nombre_accesible(): void {

@@ -1039,7 +1039,7 @@ add_filter( 'wp_nav_menu_items', 'convoca_theme_language_switcher', 20, 2 );
 
 add_filter( 'render_block', 'convoca_theme_lang_switcher_block', 20, 2 );
 
-add_action( 'wp_head', 'convoca_theme_lang_switcher_styles', 99 );
+add_action( 'wp_enqueue_scripts', 'convoca_theme_lang_switcher_styles' );
 
 /**
  * Excluir páginas de traducción EN (slugs terminados en -2) del bloque
@@ -1236,12 +1236,27 @@ function convoca_theme_iso_datetime( string $valor ): ?string {
 
 	foreach ( array( 'Y-m-d\TH:i', 'Y-m-d H:i', 'Y-m-d\TH:i:s', 'Y-m-d H:i:s' ) as $formato ) {
 		$fecha = \DateTimeImmutable::createFromFormat( $formato, $valor, $zona );
-		if ( false !== $fecha ) {
-			break;
+		if ( false === $fecha ) {
+			continue;
 		}
+
+		// `createFromFormat()` normaliza una fecha imposible (31 de febrero → 3 de marzo) y lo
+		// avisa con un warning: si hay avisos o errores, el valor no es una fecha válida.
+		$errores = \DateTimeImmutable::getLastErrors();
+		if ( is_array( $errores ) && ( $errores['warning_count'] > 0 || $errores['error_count'] > 0 ) ) {
+			return null;
+		}
+
+		break;
 	}
 
 	if ( false === $fecha ) {
+		// Si venía con forma de fecha ISO, no se le da otra oportunidad a `strtotime()`, que
+		// también normalizaría un 31 de febrero en vez de rechazarlo.
+		if ( 1 === preg_match( '/^\d{4}-\d{1,2}-\d{1,2}/', $valor ) ) {
+			return null;
+		}
+
 		$sello = strtotime( $valor );
 		if ( false === $sello ) {
 			return null;
@@ -1354,7 +1369,11 @@ function convoca_event_schema(): void {
 	}
 
 	echo '<script type="application/ld+json">' . "\n";
-	echo wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
+	echo wp_json_encode(
+		$data,
+		JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
+		| JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+	);
 	echo "\n" . '</script>' . "\n";
 }
 add_action( 'wp_head', 'convoca_event_schema', 20 );
@@ -2111,25 +2130,28 @@ function convoca_titulo_documento( $titulo ) {
 add_filter( 'pre_get_document_title', 'convoca_titulo_documento', 10, 1 );
 
 /**
- * Red de seguridad del `query-title`: en el archivo del CPT de la demo el bloque no pintaba NADA
- * (ni con `level`), así que la página pública se quedaba sin h1. Si el bloque sale vacío, se pinta
- * aquí el título del archivo como h1. Si el bloque pinta, este filtro no hace nada.
- */
-/**
- * Si el bloque `query-title` no pinta nada, pinta el título del archivo como h1.
+ * Si el bloque `query-title` no pinta nada en un archivo, pinta el título del archivo como h1.
+ *
+ * En una búsqueda el bloque del core ya imprime su propio título; sustituirlo por el del archivo
+ * (que suele caer a «Archives») rompía el h1 y los atributos de cualquier otro tipo de título.
  *
  * @param string $html  HTML que ha producido el bloque.
  * @param array  $block El bloque, con sus atributos.
  * @return string
  */
 function convoca_query_title_si_vacio( $html, $block ) {
-	$attrs = isset( $block['attrs'] ) ? $block['attrs'] : array();
-
-	if ( isset( $attrs['level'] ) ) {
-		$nivel = (int) $attrs['level'];
-	} else {
-		$nivel = ( isset( $attrs['type'] ) && 'archive' === $attrs['type'] ) ? 1 : 1;
+	if ( '' !== trim( (string) $html ) ) {
+		return $html;
 	}
+
+	$attrs = isset( $block['attrs'] ) ? $block['attrs'] : array();
+	$tipo  = isset( $attrs['type'] ) ? (string) $attrs['type'] : 'archive';
+
+	if ( 'archive' !== $tipo ) {
+		return $html;
+	}
+
+	$nivel = isset( $attrs['level'] ) ? (int) $attrs['level'] : 1;
 	$nivel = max( 1, min( 6, $nivel ) );
 
 	$titulo = get_the_archive_title();

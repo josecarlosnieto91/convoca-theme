@@ -106,6 +106,16 @@ final class EsquemaDeEventoTest extends TestCase {
 	}
 
 	/**
+	 * Una fecha que no existe en el calendario tampoco se normaliza.
+	 */
+	public function test_una_fecha_imposible_se_descarta(): void {
+		$this->assertNull( convoca_theme_iso_datetime( '2026-02-31T10:00' ), 'El 31 de febrero no existe' );
+		$this->assertNull( convoca_theme_iso_datetime( '2026-04-31T10:00' ), 'El 31 de abril no existe' );
+		$this->assertNull( convoca_theme_iso_datetime( '2026-13-01T10:00' ), 'El mes 13 no existe' );
+		$this->assertNull( convoca_theme_iso_datetime( '2026-02-29T10:00' ), '2026 no es bisiesto' );
+	}
+
+	/**
 	 * Fuera de la entrada no se pinta schema, y una entrada que no es evento tampoco.
 	 *
 	 * Son las dos guardas del tema:
@@ -237,6 +247,23 @@ final class EsquemaDeEventoTest extends TestCase {
 
 		$this->assertStringNotContainsString( '<p>', $data['description'], 'El HTML del contenido no entra en el schema' );
 		$this->assertCount( 35, explode( ' ', $data['description'] ), 'La descripción se recorta a 35 palabras' );
+	}
+
+	/**
+	 * Un título con `</script>` no puede cerrar el bloque JSON-LD.
+	 */
+	public function test_el_json_ld_escapa_el_cierre_de_script(): void {
+		$GLOBALS['convoca_test_categorias_post'] = array( 'local' );
+		$GLOBALS['convoca_test_titulos'][42]     = 'Ruta </script><img src=x onerror=alert(1)>';
+		$GLOBALS['convoca_test_event_meta'][42]  = array( '_convoca_event_start_date' => '2026-10-15T18:30' );
+
+		$salida = $this->schema();
+
+		$this->assertSame( 1, substr_count( $salida, '</script>' ), 'Solo el cierre del bloque puede ser un cierre de script' );
+		$this->assertStringNotContainsString( '</script><img', $salida, 'El título no puede inyectar HTML' );
+
+		$data = $this->schema_json( $salida );
+		$this->assertSame( 'Ruta </script><img src=x onerror=alert(1)>', $data['name'], 'El texto del título se conserva al decodificar' );
 	}
 
 	/**
