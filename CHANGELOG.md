@@ -1,3 +1,9 @@
+## [2.9.65] — 2026-12-22
+
+### Corregido
+
+- **La cabecera del tema apunta al producto**: Author URI pasa de un dominio personal a https://getconvoca.app, que es lo que exige el guardián de higiene al no poder leer la lista privada en el CI.
+
 ## [2.9.64] — 2026-12-22
 
 ### Corregido
