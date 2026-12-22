@@ -34,7 +34,7 @@ final class TituloDeConsultaTest extends TestCase {
 	 */
 	public function test_el_html_del_bloque_no_se_sustituye(): void {
 		$GLOBALS['convoca_test_titulo_archivo'] = 'Archives';
-		$html = '<h1 class="wp-block-query-title">Resultados de la búsqueda para «rutas»</h1>';
+		$html                                   = '<h1 class="wp-block-query-title">Resultados de la búsqueda para «rutas»</h1>';
 
 		$salida = convoca_query_title_si_vacio(
 			$html,

@@ -74,7 +74,7 @@ final class IdiomaAssetsTest extends TestCase {
 	 * Con Polylang y dos idiomas, se encolan CSS y JS.
 	 */
 	public function test_polylang_encola_los_assets_del_selector(): void {
-		$GLOBALS['convoca_test_idiomas']      = array();
+		$GLOBALS['convoca_test_idiomas']     = array();
 		$GLOBALS['convoca_test_pll_idiomas'] = array(
 			array(
 				'slug'         => 'es',
