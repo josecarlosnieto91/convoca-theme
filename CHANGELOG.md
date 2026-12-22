@@ -1,3 +1,13 @@
+## [2.9.64] — 2026-12-22
+
+### Corregido
+
+- **H-150** — El filtro de query-title ignora $html y sustituye el título de la búsqueda por el de archivo
+- **H-151** — convoca_theme_iso_datetime acepta fechas imposibles y publica una fecha normalizada falsa
+- **H-152** — El selector de idioma admite Polylang en el HTML pero nunca encola sus assets para Polylang
+- **H-153** — Tres plantillas no tienen el ancla wp--skip-link--target que espera el enlace de salto del core
+- **H-157** — El JSON-LD de evento se imprime sin escapar `<` y puede cerrar el script con un título o meta que contenga </script>
+
 ## [2.9.63] — 2026-12-17
 
 ### Corregido
