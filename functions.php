@@ -2111,25 +2111,28 @@ function convoca_titulo_documento( $titulo ) {
 add_filter( 'pre_get_document_title', 'convoca_titulo_documento', 10, 1 );
 
 /**
- * Red de seguridad del `query-title`: en el archivo del CPT de la demo el bloque no pintaba NADA
- * (ni con `level`), así que la página pública se quedaba sin h1. Si el bloque sale vacío, se pinta
- * aquí el título del archivo como h1. Si el bloque pinta, este filtro no hace nada.
- */
-/**
- * Si el bloque `query-title` no pinta nada, pinta el título del archivo como h1.
+ * Si el bloque `query-title` no pinta nada en un archivo, pinta el título del archivo como h1.
+ *
+ * En una búsqueda el bloque del core ya imprime su propio título; sustituirlo por el del archivo
+ * (que suele caer a «Archives») rompía el h1 y los atributos de cualquier otro tipo de título.
  *
  * @param string $html  HTML que ha producido el bloque.
  * @param array  $block El bloque, con sus atributos.
  * @return string
  */
 function convoca_query_title_si_vacio( $html, $block ) {
-	$attrs = isset( $block['attrs'] ) ? $block['attrs'] : array();
-
-	if ( isset( $attrs['level'] ) ) {
-		$nivel = (int) $attrs['level'];
-	} else {
-		$nivel = ( isset( $attrs['type'] ) && 'archive' === $attrs['type'] ) ? 1 : 1;
+	if ( '' !== trim( (string) $html ) ) {
+		return $html;
 	}
+
+	$attrs = isset( $block['attrs'] ) ? $block['attrs'] : array();
+	$tipo  = isset( $attrs['type'] ) ? (string) $attrs['type'] : 'archive';
+
+	if ( 'archive' !== $tipo ) {
+		return $html;
+	}
+
+	$nivel = isset( $attrs['level'] ) ? (int) $attrs['level'] : 1;
 	$nivel = max( 1, min( 6, $nivel ) );
 
 	$titulo = get_the_archive_title();
