@@ -250,6 +250,23 @@ final class EsquemaDeEventoTest extends TestCase {
 	}
 
 	/**
+	 * Un título con `</script>` no puede cerrar el bloque JSON-LD.
+	 */
+	public function test_el_json_ld_escapa_el_cierre_de_script(): void {
+		$GLOBALS['convoca_test_categorias_post'] = array( 'local' );
+		$GLOBALS['convoca_test_titulos'][42]     = 'Ruta </script><img src=x onerror=alert(1)>';
+		$GLOBALS['convoca_test_event_meta'][42]  = array( '_convoca_event_start_date' => '2026-10-15T18:30' );
+
+		$salida = $this->schema();
+
+		$this->assertSame( 1, substr_count( $salida, '</script>' ), 'Solo el cierre del bloque puede ser un cierre de script' );
+		$this->assertStringNotContainsString( '</script><img', $salida, 'El título no puede inyectar HTML' );
+
+		$data = $this->schema_json( $salida );
+		$this->assertSame( 'Ruta </script><img src=x onerror=alert(1)>', $data['name'], 'El texto del título se conserva al decodificar' );
+	}
+
+	/**
 	 * Recoge lo que imprime el schema.
 	 *
 	 * @return string

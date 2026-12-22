@@ -1369,7 +1369,11 @@ function convoca_event_schema(): void {
 	}
 
 	echo '<script type="application/ld+json">' . "\n";
-	echo wp_json_encode( $data, JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE );
+	echo wp_json_encode(
+		$data,
+		JSON_UNESCAPED_SLASHES | JSON_PRETTY_PRINT | JSON_UNESCAPED_UNICODE
+		| JSON_HEX_TAG | JSON_HEX_AMP | JSON_HEX_APOS | JSON_HEX_QUOT
+	);
 	echo "\n" . '</script>' . "\n";
 }
 add_action( 'wp_head', 'convoca_event_schema', 20 );
